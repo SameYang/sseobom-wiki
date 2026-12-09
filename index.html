@@ -4,83 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>써봄 위키 · 증강 생활 마인크래프트 서버</title>
+<meta name="description" content="써봄: 10분마다 증강을 골라 붙이는 생활·보스 마인크래프트 서버. 접속 주소 mc.sseobom.co.kr">
+<meta property="og:title" content="써봄 위키">
+<meta property="og:description" content="증강 × 생활 마인크래프트 서버 · mc.sseobom.co.kr">
+<meta property="og:image" content="https://wiki.sseobom.co.kr/img/poster.webp">
+<link rel="icon" href="img/logo.png">
 <style>
-:root{--bg:#fff;--fg:#202122;--muted:#54595d;--line:#a2a9b1;--soft:#f8f9fa;--link:#3366cc;--silver:#72777d;--gold:#a26a00;--prism:#8a3fd1;--mark:#fef6e7}
-@media (prefers-color-scheme:dark){:root{--bg:#101418;--fg:#eaecf0;--muted:#a2a9b1;--line:#54595d;--soft:#1b2026;--link:#88a3e8;--silver:#a2a9b1;--gold:#e0b24a;--prism:#c79cf2;--mark:#3a2f17}}
+:root{--brand:#d4741f;--brand2:#f0a040;--bg:#eef0f3;--paper:#fff;--fg:#1f2328;--muted:#6a737d;--line:#d6dae0;--soft:#f7f8fa;--th:#f8efe4;--link:#0b6bcb;
+--silver:#6b7280;--gold:#a86b00;--prism:#8a3fd1;--mark:#fff6df;--g0:#8a8f98;--g1:#4f9a2f;--g2:#1d8fc9;--g3:#8e44ad;--g4:#d98a00;--g5:#d6409f}
+@media (prefers-color-scheme:dark){:root{--bg:#121418;--paper:#1b1e24;--fg:#e6e8eb;--muted:#9aa3ad;--line:#343a43;--soft:#22262d;--th:#2b2620;--link:#6db3ff;
+--silver:#b0b6bf;--gold:#e8b74e;--prism:#c79cf2;--mark:#3a3120;--g0:#c3c7ce;--g1:#8fd16a;--g2:#5fd4ff;--g3:#c98bff;--g4:#ffb13d;--g5:#ff8bd8}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{display:flex;max-width:1200px;margin:0 auto}
-nav{width:220px;flex:none;padding:20px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;font-size:14px}
-nav b{display:block;margin:12px 0 4px;color:var(--muted);font-size:12px}
-nav a{display:block;padding:2px 0}
-main{flex:1;min-width:0;padding:20px 28px 80px}
-h1{font-family:Georgia,"Batang",serif;font-weight:normal;font-size:28px;border-bottom:1px solid var(--line);margin:0 0 8px;padding-bottom:4px}
-h2{font-family:Georgia,"Batang",serif;font-weight:normal;font-size:22px;border-bottom:1px solid var(--line);margin:36px 0 10px;padding-bottom:3px}
-h3{font-size:16px;margin:20px 0 6px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
-.join{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#2a2410;border:1px solid #c9a23a;border-radius:10px;padding:12px 16px;margin-bottom:20px}.join span{color:var(--muted);font-size:13px;margin-right:10px}.join b{font-size:20px;color:#ffd166;user-select:all}.join a{margin-left:auto;background:#5865f2;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}
-table{border-collapse:collapse;margin:8px 0 14px;background:var(--soft);font-size:14px;width:100%}
-th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-th{background:var(--bg);font-weight:600}
-.tw{overflow-x:auto}
-code{background:var(--soft);border:1px solid var(--line);border-radius:2px;padding:0 4px;font-size:13px}
-.note{border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--soft);padding:8px 12px;margin:10px 0;font-size:14px}
-.t-silver{color:var(--silver);font-weight:600}.t-gold{color:var(--gold);font-weight:600}.t-prism{color:var(--prism);font-weight:600}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.filters select,.filters input{font:inherit;padding:4px 6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-.filters input{flex:1;min-width:160px}
+/* 윗줄 */
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#b85d17,var(--brand) 40%,var(--brand2));box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 18px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:21px;letter-spacing:-.5px}
+.logo:hover{text-decoration:none}.logo img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.top form{flex:1;max-width:360px;margin-left:auto;position:relative}
+.top input{width:100%;border:0;border-radius:20px;padding:8px 16px;font:inherit;font-size:14px;background:rgba(255,255,255,.95);color:#222;outline:none}
+.top .dc{background:#5865f2;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:20px;white-space:nowrap}
+.top .dc:hover{text-decoration:none;filter:brightness(1.1)}
+#hits{position:absolute;top:42px;left:0;right:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none;max-height:60vh;overflow:auto}
+#hits a{display:block;padding:7px 14px;color:var(--fg);font-size:14px;border-bottom:1px solid var(--line)}#hits a:hover,#hits a.on{background:var(--mark);text-decoration:none}
+/* 본문 */
+.page{max-width:1200px;margin:22px auto 40px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:30px 40px 70px}
+h1{font-size:36px;font-weight:800;margin:0;letter-spacing:-1px}
+.meta{color:var(--muted);font-size:13px;border-bottom:2px solid var(--brand);padding:4px 0 12px;margin-bottom:22px}
+h2{font-size:25px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin:46px 0 14px;clear:both;cursor:pointer;user-select:none}
+h2::after{content:"접기";float:right;font-size:12px;font-weight:400;color:var(--muted);margin-top:12px}
+h2.shut::after{content:"펼치기"}
+h3{font-size:20px;font-weight:700;margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h4{font-size:17px;font-weight:700;margin:24px 0 8px}
+.num a{color:var(--brand);margin-right:8px}
+.shut-body{display:none}
+p,ul,ol{margin:8px 0 12px}li{margin:2px 0}
+/* 목차 */
+.toc{display:inline-block;min-width:300px;border:1px solid var(--line);background:var(--soft);padding:14px 26px 16px 20px;margin:6px 0 20px;border-radius:6px;font-size:14.5px;line-height:1.9}
+.toc .t{font-size:17px;font-weight:700;margin-bottom:6px}
+.toc .lv3{padding-left:24px;font-size:13.5px}.toc .n{color:var(--brand);margin-right:6px}
+/* 정보 상자 */
+.info{float:right;width:330px;margin:0 0 20px 26px;border:2px solid var(--brand);border-radius:6px;overflow:hidden;font-size:14px;background:var(--paper)}
+.info .h{background:linear-gradient(90deg,#b85d17,var(--brand));color:#fff;text-align:center;font-size:20px;font-weight:800;padding:8px}
+.info img{width:100%;display:block}
+.info table{margin:0;width:100%;border:0}.info th,.info td{border:0;border-top:1px solid var(--line);padding:7px 10px}
+.info th{width:88px;background:var(--th);text-align:center;font-weight:700}
+.info .addr{font-size:16px;font-weight:800;color:var(--brand);user-select:all}
+/* 표 */
+table{border-collapse:collapse;margin:10px 0 16px;font-size:14px;max-width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:700}
+tr:hover td{background:var(--soft)}
+.tw{overflow-x:auto}.tw table{width:100%}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px;font-family:Consolas,monospace}
+.note{border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--mark);padding:10px 14px;margin:12px 0;font-size:14px;border-radius:0 6px 6px 0}
+.t-silver{color:var(--silver);font-weight:700}.t-gold{color:var(--gold);font-weight:700}.t-prism{color:var(--prism);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters select,.filters input{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--fg)}
+.filters input{flex:1;min-width:180px}
 #count{color:var(--muted);font-size:13px}
 td.m{color:var(--muted);font-size:13px}
-@media (max-width:760px){nav{display:none}main{padding:16px}}
+/* 그림 */
+figure{margin:0}
+.fig{float:right;clear:right;width:400px;margin:6px 0 16px 24px;border:1px solid var(--line);background:var(--soft);padding:6px;border-radius:6px}
+.fig img{width:100%;display:block;border-radius:4px;cursor:zoom-in}
+.fig figcaption,.wide figcaption{font-size:12.5px;color:var(--muted);text-align:center;padding-top:6px;line-height:1.5}
+.fig.s{width:300px}.fig.xs{width:220px}
+.wide{clear:both;margin:14px auto 18px;max-width:900px;border:1px solid var(--line);background:var(--soft);padding:6px;border-radius:6px}
+.wide img{width:100%;display:block;border-radius:4px;cursor:zoom-in}
+.pair{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.pair .wide{margin:0;max-width:none}
+.px{image-rendering:pixelated}
+.ic{width:28px;height:28px;vertical-align:-8px;image-rendering:pixelated;margin-right:4px}
+/* 갤러리 */
+.gal{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0 20px}
+.card{border:1px solid var(--line);border-radius:8px;background:var(--soft);text-align:center;padding:8px 6px 8px;font-size:13px;line-height:1.4}
+.card img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 4px}
+.card b{display:block;font-size:14px}.card small{color:var(--muted)}
+.card[data-g]{border-top:4px solid var(--g0)}
+.card[data-g="1"]{border-top-color:var(--g1)}.card[data-g="2"]{border-top-color:var(--g2)}.card[data-g="3"]{border-top-color:var(--g3)}.card[data-g="4"]{border-top-color:var(--g4)}.card[data-g="5"]{border-top-color:var(--g5)}
+.gr{font-weight:700}.gr0{color:var(--g0)}.gr1{color:var(--g1)}.gr2{color:var(--g2)}.gr3{color:var(--g3)}.gr4{color:var(--g4)}.gr5{color:var(--g5)}
+.bossgal{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.bossgal .card{background:radial-gradient(circle at 50% 35%,#2c3246,#12141c);border-color:#2b3040;color:#e8eaf0}
+.bossgal .card img{width:150px;height:180px;image-rendering:auto}
+.bossgal .card small{color:#aab}
+.bossgal a:hover{text-decoration:none}.bossgal a .card:hover{outline:2px solid var(--brand2)}
+.bimg{float:right;width:120px;margin:0 0 8px 16px;background:radial-gradient(circle,#2c3246,#12141c);border-radius:8px;padding:4px}
+/* 크게 보기 */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb img{max-width:96vw;max-height:92vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.foot{max-width:1200px;margin:0 auto 40px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:860px){.info{max-width:400px;margin:10px auto !important}.page{padding:18px 16px 50px;margin:0;border-radius:0;border-left:0;border-right:0}.info,.fig,.fig.s,.fig.xs{float:none;width:auto;margin:10px 0}.pair{grid-template-columns:1fr}.top .in{gap:8px}.logo span{display:none}.top .dc{padding:6px 10px}h1{font-size:28px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
-<b>안내</b>
-<a href="#overview">개요</a>
-<a href="#choose">증강 고르기</a>
-<a href="#reroll">리롤·확률</a>
-<a href="#reset">일일 초기화</a>
-<b>증강</b>
-<a href="#list">증강 목록 (158)</a>
-<a href="#rules">효과 공통 규칙</a>
-<b>생활</b>
-<a href="#skills">생활 숙련도</a>
-<a href="#ranking">주간 랭킹·칭호</a>
-<a href="#hof">명예의 전당</a>
-<b>보상·상점</b>
-<a href="#supporter">후원·수령함</a>
-<a href="#spawn">스폰·Shift+F 메뉴</a>
-<a href="#shop">코인·NPC 상점</a>
-<a href="#forge">장비 강화</a>
-<a href="#boss">보스 원정</a>
-<a href="#growth">성장 수첩·칭호</a>
-<a href="#elite">정예 몬스터</a>
-<a href="#pouch">차원 주머니·압축</a>
-<a href="#bag">가방·어망·쓰레기통</a>
-<a href="#town">마을 월드</a>
-<a href="#market">거래소·이동 요청</a>
-<a href="#lifeplus">생활 커스텀·의뢰</a>
-<b>참고</b>
-<a href="#commands">명령어</a>
-<a href="#papi">PlaceholderAPI</a>
-</nav>
-<main>
-<h1>써봄 위키</h1>
-<div class="sub">Java 26.3 정품 · 최종 갱신 2026-12-09</div>
-<div class="join"><div><span>접속 주소</span><b>mc.sseobom.co.kr</b></div><a href="https://discord.gg/TzrtnXy5c8" target="_blank" rel="noopener">디스코드 참여 →</a></div>
-
-<h2 id="overview">개요</h2>
-<p>10분마다 증강 3개 중 하나를 골라 몸에 붙이는 서버입니다. 증강은 전투·채광·생활(농사·낚시·경제) 세 계열, 실버·골드·프리즘 세 등급이 있고 총 158종입니다.</p>
+<header class="top"><div class="in">
+<a class="logo" href="#"><img src="img/logo.png" alt=""><span>써봄 위키</span></a>
+<form onsubmit="return false"><input id="q" type="search" placeholder="문서 안 검색 (예: 낚시, 강화, 보스)" autocomplete="off"><div id="hits"></div></form>
+<a class="dc" href="https://discord.gg/TzrtnXy5c8" target="_blank" rel="noopener">디스코드</a>
+</div></header>
+<div class="page">
+<h1>써봄</h1>
+<div class="meta">최근 수정 시각: 2026-12-09 · 증강 × 생활 마인크래프트 서버</div>
+<div class="info">
+<div class="h">써봄</div>
+<img src="img/poster.webp" alt="써봄 홍보 포스터">
+<table>
+<tr><th>접속 주소</th><td class="addr">mc.sseobom.co.kr</td></tr>
+<tr><th>버전</th><td>Java 에디션 26.3 · 정품</td></tr>
+<tr><th>장르</th><td>증강 · 생활 · 보스 레이드</td></tr>
+<tr><th>증강</th><td>170종 (실버·골드·프리즘)</td></tr>
+<tr><th>보스</th><td>12종 · 파티 원정</td></tr>
+<tr><th>물고기</th><td>51종 · 6등급</td></tr>
+<tr><th>리소스팩</th><td>필수 (접속 때 자동)</td></tr>
+<tr><th>디스코드</th><td><a href="https://discord.gg/TzrtnXy5c8" target="_blank" rel="noopener">discord.gg/TzrtnXy5c8</a></td></tr>
+</table>
+</div>
+<p><b>써봄</b>은 10분마다 증강 카드 3장 중 하나를 골라 몸에 붙이며 노는 마인크래프트 서버입니다. 채광·벌목·농사·낚시·사냥으로 생활 숙련도를 올리고, 대장간에서 장비를 강화해 보스 원정에 도전합니다. 증강은 매일 0시에 사라지기 때문에 매일 새로운 조합으로 다시 시작합니다.</p>
+<div class="toc" id="toc"><div class="t">목차</div><div class="lv2"><span class="n"><a href="#overview">1.</a></span>개요</div><div class="lv2"><span class="n"><a href="#choose">2.</a></span>증강 고르기</div><div class="lv2"><span class="n"><a href="#reroll">3.</a></span>리롤·확률</div><div class="lv3"><span class="n"><a href="#s-3-1">3.1.</a></span>회차 등급</div><div class="lv3"><span class="n"><a href="#s-3-2">3.2.</a></span>리롤</div><div class="lv2"><span class="n"><a href="#reset">4.</a></span>일일 초기화</div><div class="lv2"><span class="n"><a href="#list">5.</a></span>증강 목록</div><div class="lv2"><span class="n"><a href="#rules">6.</a></span>효과 공통 규칙</div><div class="lv2"><span class="n"><a href="#skills">7.</a></span>생활 숙련도</div><div class="lv3"><span class="n"><a href="#s-7-1">7.1.</a></span>낚시: 물고기 도감 · 월척</div><div class="lv2"><span class="n"><a href="#ranking">8.</a></span>주간 랭킹·칭호</div><div class="lv2"><span class="n"><a href="#hof">9.</a></span>명예의 전당</div><div class="lv2"><span class="n"><a href="#supporter">10.</a></span>후원·수령함</div><div class="lv2"><span class="n"><a href="#spawn">11.</a></span>스폰·Shift+F 메뉴</div><div class="lv3"><span class="n"><a href="#s-11-1">11.1.</a></span>서버 규칙</div><div class="lv3"><span class="n"><a href="#s-11-2">11.2.</a></span>화면 양옆 안내판</div><div class="lv3"><span class="n"><a href="#s-11-3">11.3.</a></span>Shift+F 메뉴</div><div class="lv2"><span class="n"><a href="#shop">12.</a></span>코인·NPC 상점</div><div class="lv3"><span class="n"><a href="#s-12-1">12.1.</a></span>상점 이용법</div><div class="lv3"><span class="n"><a href="#s-12-2">12.2.</a></span>가격표 (1개당 코인, 기본값)</div><div class="lv3"><span class="n"><a href="#s-12-3">12.3.</a></span>잡화점</div><div class="lv3"><span class="n"><a href="#s-12-4">12.4.</a></span>광물 상점</div><div class="lv3"><span class="n"><a href="#s-12-5">12.5.</a></span>농산물 상점</div><div class="lv3"><span class="n"><a href="#s-12-6">12.6.</a></span>수산물 상점</div><div class="lv3"><span class="n"><a href="#s-12-7">12.7.</a></span>목재 상점</div><div class="lv3"><span class="n"><a href="#s-12-8">12.8.</a></span>전리품 상점</div><div class="lv3"><span class="n"><a href="#s-12-9">12.9.</a></span>증강 상점</div><div class="lv2"><span class="n"><a href="#forge">13.</a></span>장비 강화 (대장간)</div><div class="lv3"><span class="n"><a href="#s-13-1">13.1.</a></span>결과 5가지</div><div class="lv3"><span class="n"><a href="#s-13-2">13.2.</a></span>능력치</div><div class="lv2"><span class="n"><a href="#boss">14.</a></span>보스 원정</div><div class="lv3"><span class="n"><a href="#s-14-1">14.1.</a></span>혼자 / 파티</div><div class="lv3"><span class="n"><a href="#s-14-2">14.2.</a></span>규칙</div><div class="lv3"><span class="n"><a href="#s-14-3">14.3.</a></span>장비 점수</div><div class="lv3"><span class="n"><a href="#s-14-4">14.4.</a></span>보스</div><div class="lv3"><span class="n"><a href="#s-14-5">14.5.</a></span>보상 (보스마다 주 1회, 월요일 0시 초기화)</div><div class="lv2"><span class="n"><a href="#growth">15.</a></span>성장 수첩 (길라잡이·임무·출석·도감·업적·칭호)</div><div class="lv3"><span class="n"><a href="#s-15-1">15.1.</a></span>길라잡이 (20단계 · 모든 콘텐츠 한 번씩)</div><div class="lv3"><span class="n"><a href="#s-15-2">15.2.</a></span>일일 · 주간 임무</div><div class="lv3"><span class="n"><a href="#s-15-3">15.3.</a></span>연속 출석</div><div class="lv3"><span class="n"><a href="#s-15-4">15.4.</a></span>증강 도감</div><div class="lv3"><span class="n"><a href="#s-15-5">15.5.</a></span>업적 (26개)</div><div class="lv3"><span class="n"><a href="#s-15-6">15.6.</a></span>칭호</div><div class="lv2"><span class="n"><a href="#elite">16.</a></span>정예 몬스터·체력바</div><div class="lv2"><span class="n"><a href="#pouch">17.</a></span>차원 주머니·압축</div><div class="lv3"><span class="n"><a href="#s-17-1">17.1.</a></span>차원 주머니</div><div class="lv3"><span class="n"><a href="#s-17-2">17.2.</a></span>압축</div><div class="lv2"><span class="n"><a href="#bag">18.</a></span>가방·어망·쓰레기통</div><div class="lv2"><span class="n"><a href="#town">19.</a></span>마을 월드</div><div class="lv2"><span class="n"><a href="#market">20.</a></span>거래소·이동 요청</div><div class="lv2"><span class="n"><a href="#lifeplus">21.</a></span>생활 커스텀·의뢰</div><div class="lv3"><span class="n"><a href="#s-21-1">21.1.</a></span>생활 커스텀 증강 (12종, 2026-12-07)</div><div class="lv2"><span class="n"><a href="#commands">22.</a></span>명령어</div><div class="lv3"><span class="n"><a href="#s-22-1">22.1.</a></span>모든 플레이어</div><div class="lv3"><span class="n"><a href="#s-22-2">22.2.</a></span>운영자 (권한 augment.admin)</div><div class="lv2"><span class="n"><a href="#papi">23.</a></span>PlaceholderAPI</div></div>
+<h2 id="overview"><span class="num"><a href="#toc">1.</a></span>개요</h2>
+<p>10분마다 증강 3개 중 하나를 골라 몸에 붙이는 서버입니다. 증강은 전투·채광·생활(농사·낚시·경제) 세 계열, 실버·골드·프리즘 세 등급이 있고 총 170종입니다.</p>
 <ul>
 <li>보유 한도는 <b>10개</b>, <span class="t-prism">초월자의 그릇</span>을 가지면 <b>11개</b>입니다.</li>
 <li>매일 <b>00:00</b>에 모든 증강이 사라지고 처음부터 다시 모읍니다.</li>
 <li>채광·벌목·농사·낚시·사냥을 하면 증강과 별개로 <b>생활 숙련도</b>가 오르고, 주간 1위는 칭호를 받습니다.</li>
 </ul>
 
-<h2 id="choose">증강 고르기</h2>
+<h2 id="choose"><span class="num"><a href="#toc">2.</a></span>증강 고르기</h2>
+<figure class="fig"><img src="img/gui_select.webp" alt="증강 선택 화면. 카드를 누르면 고른다" loading="lazy"><figcaption>증강 선택 화면. 카드를 누르면 고른다</figcaption></figure>
 <p>매시 00·10·20·30·40·50분 정각에 선택 기회가 생깁니다. 10초 전부터 액션바와 효과음으로 알려 주고, 선택 창은 <b>60초</b> 동안 열려 있습니다(보스바로 남은 시간 표시).</p>
 <table>
 <tr><th>상황</th><th>동작</th></tr>
@@ -97,8 +150,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>이미 가진 증강</td><td>선택지에 나오지 않습니다. 같은 선택지 안에서도 겹치지 않습니다.</td></tr>
 </table>
 
-<h2 id="reroll">리롤·확률</h2>
-<h3>회차 등급</h3>
+<h2 id="reroll"><span class="num"><a href="#toc">3.</a></span>리롤·확률</h2>
+<h3 id="s-3-1"><span class="num"><a href="#toc">3.1.</a></span>회차 등급</h3>
 <p>10분마다 <b>그 회차의 등급을 하나</b> 뽑습니다. 이번 회차가 프리즘이면 모든 플레이어의 카드 3장이 전부 프리즘, 다음 회차는 실버… 하는 식입니다. 회차가 시작될 때 채팅으로 이번 등급을 알려 줍니다. 리롤로 카드 한 장이 승급하는 것은 그대로입니다.</p>
 <table>
 <tr><th>등급</th><th>확률</th><th>행운의 주사위 (가진 사람의 다음 선택 1회만: 이 확률로 따로 뽑아 회차 등급보다 높으면 그 등급 · 다른 사람에겐 영향 없음)</th></tr>
@@ -106,7 +159,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td class="t-gold">골드</td><td>40%</td><td>40%</td></tr>
 <tr><td class="t-prism">프리즘</td><td>30%</td><td>40%</td></tr>
 </table>
-<h3>리롤</h3>
+<h3 id="s-3-2"><span class="num"><a href="#toc">3.2.</a></span>리롤</h3>
+<figure class="fig xs"><img src="img/item_reroll_ticket.png" alt="증강 리롤권" loading="lazy"><figcaption>증강 리롤권</figcaption></figure>
 <ul>
 <li>칸마다 <b>무료 1회</b>. 그 뒤로는 리롤권 아이템 1장 또는 리롤 포인트 1개가 듭니다(아이템을 먼저 씁니다).</li>
 <li>유료 리롤은 한 번의 선택(60초) 동안 <b>최대 3회</b>.</li>
@@ -120,12 +174,12 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td class="t-prism">프리즘</td><td>-</td><td>-</td><td>100%</td></tr>
 </table>
 
-<h2 id="reset">일일 초기화</h2>
+<h2 id="reset"><span class="num"><a href="#toc">4.</a></span>일일 초기화</h2>
 <p>매일 00:00(서울 시간)에 모든 플레이어의 증강이 사라지고 스탯·포션·비행이 원래대로 돌아갑니다. 서버가 꺼져 있던 동안 자정이 지났으면 켤 때, 자정 직전에 접속해 있던 플레이어는 다음 접속 때 정리됩니다.</p>
 <p>초기화와 무관하게 남는 것: 리롤권·리롤 포인트, 생활 숙련도, 차원 주머니 내용물, 칭호, 후원 기간, 불사조의 가호 쿨타임.</p>
 <p>증강이 사라진 직후 <b>10초 동안</b>은 낙하·용암·불 피해를 받지 않고, 밟고 있던 용암 발판도 유지됩니다. 건축의 신으로 날던 중이거나 용암 보행자로 용암 위에 있었다면 이 시간 안에 안전한 곳으로 옮기세요.</p>
 
-<h2 id="list">증강 목록</h2>
+<h2 id="list"><span class="num"><a href="#toc">5.</a></span>증강 목록</h2>
 <div class="filters">
 <select id="ft"><option value="">모든 등급</option><option value="silver">실버</option><option value="gold">골드</option><option value="prism">프리즘</option></select>
 <select id="fc"><option value="">모든 계열</option><option value="combat">전투·생존</option><option value="mining">채광·건축</option><option value="life">농사·낚시·경제</option></select>
@@ -134,7 +188,7 @@ td.m{color:var(--muted);font-size:13px}
 <div id="count"></div>
 <div class="tw"><table id="aug"><thead><tr><th>등급</th><th>이름</th><th>효과</th><th>비고</th></tr></thead><tbody></tbody></table></div>
 
-<h2 id="rules">효과 공통 규칙</h2>
+<h2 id="rules"><span class="num"><a href="#toc">6.</a></span>효과 공통 규칙</h2>
 <ul>
 <li><b>직접 설치한 블록</b>과 <b>돌 생성기(용암+물)</b>에서 생긴 돌·조약돌·현무암·흑요석은 드롭 증가·잭팟·숙련도 경험치가 없습니다. 설치하고 다시 캐는 반복으로는 아무것도 늘지 않습니다. 씨앗으로 심은 작물은 예외입니다(다 자란 작물에만 효과).</li>
 <li>연쇄 채굴(3×3 해머, 광맥 일괄 채굴, 광맥 파쇄, 트리에이팅, 폭발 채광)은 한 번에 <b>최대 32블록</b>, 연쇄로 부서진 블록이 또 다른 연쇄를 일으키지 않습니다.</li>
@@ -147,7 +201,8 @@ td.m{color:var(--muted);font-size:13px}
 <li>상점 가격 증강은 계열마다 가장 좋은 것 하나만 적용됩니다(거상의 계약 &gt; 황금의 상술 &gt; 상인의 눈썰미).</li>
 </ul>
 
-<h2 id="skills">생활 숙련도</h2>
+<h2 id="skills"><span class="num"><a href="#toc">7.</a></span>생활 숙련도</h2>
+<figure class="fig"><img src="img/gui_life.webp" alt="생활 레벨 화면 (메뉴 → 생활 레벨)" loading="lazy"><figcaption>생활 레벨 화면 (메뉴 → 생활 레벨)</figcaption></figure>
 <p class="note">2026-12-08 생활 레벨 화면: 제목 줄 오른쪽에 <b>레벨 합계</b>가 크게 나오고, 분야마다 레벨·경험치 막대·<b>주간 순위</b>만 보입니다(이번 주 경험치 숫자는 뺌). 양옆 판(이번 주 1위 · 올리는 법) 글씨도 키웠고 주간 순위는 <b>월요일 0시 초기화</b>.</p>
 <p>증강과 별개로 쌓이는 5개 분야 레벨입니다. 일일 초기화로 사라지지 않습니다. <code>/숙련도</code>로 확인합니다.</p>
 <table>
@@ -160,7 +215,7 @@ td.m{color:var(--muted);font-size:13px}
 </table>
 <p>레벨 L에서 L+1로 가는 데 필요한 경험치는 <code>100 + 50 × (L-1)</code>, 최대 100레벨입니다. 레벨이 오르면 <code>20 × 새 레벨</code>만큼 서버 화폐를 받습니다.</p>
 <p>생활 경험치를 얻을 때마다 화면 위에 <b>경험치 막대</b>가 3초 동안 나타납니다: 분야·레벨, 이번에 얻은 경험치(연달아 얻으면 합산), 다음 레벨까지 진행(예: <code>벌목 Lv.12 +15 경험치 340 / 650 (52%)</code>). 분야마다 막대 색이 다릅니다(농사 초록 · 낚시 파랑 · 벌목 노랑 · 채광 보라 · 사냥 빨강).</p>
-<h3>낚시: 물고기 도감 · 월척</h3>
+<h3 id="s-7-1"><span class="num"><a href="#toc">7.1.</a></span>낚시: 물고기 도감 · 월척</h3>
 <p>바닐라 물고기가 걸리면 <b>51종의 도감 물고기</b> 중 하나로 바뀝니다. 낚을 때마다 등급과 <b>무게·길이</b>가 정해지고, 큰 놈일수록 드뭅니다.</p>
 <table><tr><th>등급</th><th>확률</th><th>종 수</th><th>연출 · 추가 낚시 경험치</th></tr>
 <tr><td>커먼</td><td>72%</td><td>16</td><td>—</td></tr>
@@ -169,6 +224,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td style="color:#8e44ad">에픽</td><td>1%</td><td>6</td><td>서버 전체 알림 · 처음이면 칭호 [바다의 전설] · +60</td></tr>
 <tr><td style="color:#e67e22">레전더리</td><td>약 0.06%</td><td>3 (용왕 · 크라켄 · 불사조 물고기)</td><td>서버 전체 알림 · 용 울음 · +300</td></tr>
 <tr><td style="color:#d35ac0">미스틱</td><td>약 0.006%</td><td>2 (리바이어던 · 천상의 잉어)</td><td>서버 전체 알림 · 용 울음 · +1500</td></tr></table>
+<div class="gal"><div class="card" data-g="0" title="등에 물결무늬가 있는 국민 생선"><img src="img/fish_mackerel.png" alt="고등어" loading="lazy"><b>고등어</b><small><span class="gr gr0">커먼</span> · 25~50cm</small></div><div class="card" data-g="0" title="떼로 몰려다니는 작은 은빛 물고기"><img src="img/fish_sardine.png" alt="정어리" loading="lazy"><b>정어리</b><small><span class="gr gr0">커먼</span> · 12~25cm</small></div><div class="card" data-g="0" title="민물 어디서나 만나는 친구"><img src="img/fish_crucian.png" alt="붕어" loading="lazy"><b>붕어</b><small><span class="gr gr0">커먼</span> · 10~35cm</small></div><div class="card" data-g="0" title="오래 살수록 크게 자라는 민물의 왕"><img src="img/fish_carp.png" alt="잉어" loading="lazy"><b>잉어</b><small><span class="gr gr0">커먼</span> · 30~100cm</small></div><div class="card" data-g="0" title="옆줄이 푸르게 빛나는 개울 물고기"><img src="img/fish_minnow.png" alt="피라미" loading="lazy"><b>피라미</b><small><span class="gr gr0">커먼</span> · 8~15cm</small></div><div class="card" data-g="0" title="손가락만 한 논두렁 물고기"><img src="img/fish_ricefish.png" alt="송사리" loading="lazy"><b>송사리</b><small><span class="gr gr0">커먼</span> · 2~4cm</small></div><div class="card" data-g="0" title="긴 수염으로 바닥을 더듬는다"><img src="img/fish_catfish.png" alt="메기" loading="lazy"><b>메기</b><small><span class="gr gr0">커먼</span> · 40~150cm</small></div><div class="card" data-g="0" title="바위틈에 숨어 사는 가시 물고기"><img src="img/fish_rockfish.png" alt="우럭" loading="lazy"><b>우럭</b><small><span class="gr gr0">커먼</span> · 20~50cm</small></div><div class="card" data-g="0" title="노란 옆줄이 특징"><img src="img/fish_horse_mackerel.png" alt="전갱이" loading="lazy"><b>전갱이</b><small><span class="gr gr0">커먼</span> · 20~40cm</small></div><div class="card" data-g="0" title="물 위로 펄쩍 뛰어오르기 선수"><img src="img/fish_mullet.png" alt="숭어" loading="lazy"><b>숭어</b><small><span class="gr gr0">커먼</span> · 30~80cm</small></div><div class="card" data-g="0" title="납작하게 모래 속에 숨는다"><img src="img/fish_flounder.png" alt="가자미" loading="lazy"><b>가자미</b><small><span class="gr gr0">커먼</span> · 25~60cm</small></div><div class="card" data-g="0" title="구부정한 등이 귀여운 갑각류"><img src="img/fish_shrimp.png" alt="새우" loading="lazy"><b>새우</b><small><span class="gr gr0">커먼</span> · 5~15cm</small></div><div class="card" data-g="0" title="파란 등딱지에 주황 집게"><img src="img/fish_blue_crab.png" alt="꽃게" loading="lazy"><b>꽃게</b><small><span class="gr gr0">커먼</span> · 15~30cm</small></div><div class="card" data-g="0" title="다리 열 개, 먹물 주의"><img src="img/fish_squid.png" alt="오징어" loading="lazy"><b>오징어</b><small><span class="gr gr0">커먼</span> · 20~60cm</small></div><div class="card" data-g="0" title="고향 강으로 돌아오는 물고기"><img src="img/fish_salmon.png" alt="연어" loading="lazy"><b>연어</b><small><span class="gr gr0">커먼</span> · 60~110cm</small></div><div class="card" data-g="0" title="입이 큰 차가운 바다의 물고기"><img src="img/fish_cod.png" alt="대구" loading="lazy"><b>대구</b><small><span class="gr gr0">커먼</span> · 50~150cm</small></div><div class="card" data-g="1" title="옆구리에 분홍 무지개"><img src="img/fish_rainbow_trout.png" alt="무지개송어" loading="lazy"><b>무지개송어</b><small><span class="gr gr1">언커먼</span> · 40~90cm</small></div><div class="card" data-g="1" title="말미잘 속 주황 줄무늬"><img src="img/fish_clownfish.png" alt="흰동가리" loading="lazy"><b>흰동가리</b><small><span class="gr gr1">언커먼</span> · 7~12cm</small></div><div class="card" data-g="1" title="새파란 몸에 노란 꼬리"><img src="img/fish_blue_tang.png" alt="블루탱" loading="lazy"><b>블루탱</b><small><span class="gr gr1">언커먼</span> · 15~30cm</small></div><div class="card" data-g="1" title="놀라면 가시공이 된다"><img src="img/fish_pufferfish.png" alt="복어" loading="lazy"><b>복어</b><small><span class="gr gr1">언커먼</span> · 20~50cm</small></div><div class="card" data-g="1" title="표범 무늬의 민물 사냥꾼"><img src="img/fish_mandarin_fish.png" alt="쏘가리" loading="lazy"><b>쏘가리</b><small><span class="gr gr1">언커먼</span> · 25~60cm</small></div><div class="card" data-g="1" title="푸른 점이 박힌 바다의 미인"><img src="img/fish_red_seabream.png" alt="참돔" loading="lazy"><b>참돔</b><small><span class="gr gr1">언커먼</span> · 30~100cm</small></div><div class="card" data-g="1" title="여덟 다리의 똑똑이"><img src="img/fish_octopus.png" alt="문어" loading="lazy"><b>문어</b><small><span class="gr gr1">언커먼</span> · 40~150cm</small></div><div class="card" data-g="1" title="아빠가 알을 품는 물고기"><img src="img/fish_seahorse.png" alt="해마" loading="lazy"><b>해마</b><small><span class="gr gr1">언커먼</span> · 5~20cm</small></div><div class="card" data-g="1" title="미끌미끌 잡기 힘든 기운 덩어리"><img src="img/fish_eel.png" alt="장어" loading="lazy"><b>장어</b><small><span class="gr gr1">언커먼</span> · 50~150cm</small></div><div class="card" data-g="1" title="투명한 몸으로 둥실둥실"><img src="img/fish_jellyfish.png" alt="해파리" loading="lazy"><b>해파리</b><small><span class="gr gr1">언커먼</span> · 20~100cm</small></div><div class="card" data-g="1" title="커다란 집게의 바다 귀족"><img src="img/fish_lobster.png" alt="랍스터" loading="lazy"><b>랍스터</b><small><span class="gr gr1">언커먼</span> · 25~60cm</small></div><div class="card" data-g="1" title="길쭉한 지느러미의 줄무늬 천사"><img src="img/fish_angelfish.png" alt="엔젤피시" loading="lazy"><b>엔젤피시</b><small><span class="gr gr1">언커먼</span> · 10~20cm</small></div><div class="card" data-g="1" title="꼬리가 화려한 주황 물고기"><img src="img/fish_goldfish.png" alt="금붕어" loading="lazy"><b>금붕어</b><small><span class="gr gr1">언커먼</span> · 8~25cm</small></div><div class="card" data-g="1" title="갑옷 비늘의 오래된 물고기"><img src="img/fish_sturgeon.png" alt="철갑상어" loading="lazy"><b>철갑상어</b><small><span class="gr gr1">언커먼</span> · 100~300cm</small></div><div class="card" data-g="2" title="바다를 질주하는 은빛 어뢰"><img src="img/fish_tuna.png" alt="참치" loading="lazy"><b>참치</b><small><span class="gr gr2">레어</span> · 100~300cm</small></div><div class="card" data-g="2" title="칼 같은 주둥이의 사냥꾼"><img src="img/fish_swordfish.png" alt="황새치" loading="lazy"><b>황새치</b><small><span class="gr gr2">레어</span> · 150~450cm</small></div><div class="card" data-g="2" title="거대하고 둥글고 조금 연약한"><img src="img/fish_sunfish.png" alt="개복치" loading="lazy"><b>개복치</b><small><span class="gr gr2">레어</span> · 150~330cm</small></div><div class="card" data-g="2" title="화려한 독가시 지느러미"><img src="img/fish_lionfish.png" alt="쏠배감펭" loading="lazy"><b>쏠배감펭</b><small><span class="gr gr2">레어</span> · 20~40cm</small></div><div class="card" data-g="2" title="황금 비늘의 용 물고기"><img src="img/fish_arowana.png" alt="아로와나" loading="lazy"><b>아로와나</b><small><span class="gr gr2">레어</span> · 50~120cm</small></div><div class="card" data-g="2" title="바다의 포식자"><img src="img/fish_shark.png" alt="상어" loading="lazy"><b>상어</b><small><span class="gr gr2">레어</span> · 200~500cm</small></div><div class="card" data-g="2" title="날개처럼 헤엄치는 거대 가오리"><img src="img/fish_manta_ray.png" alt="쥐가오리" loading="lazy"><b>쥐가오리</b><small><span class="gr gr2">레어</span> · 300~700cm</small></div><div class="card" data-g="2" title="머리 위 불빛으로 먹이를 꾄다"><img src="img/fish_anglerfish.png" alt="아귀" loading="lazy"><b>아귀</b><small><span class="gr gr2">레어</span> · 40~120cm</small></div><div class="card" data-g="2" title="천천히, 아주 오래 사는 여행자"><img src="img/fish_sea_turtle.png" alt="바다거북" loading="lazy"><b>바다거북</b><small><span class="gr gr2">레어</span> · 70~150cm</small></div><div class="card" data-g="2" title="붉은 배의 이빨 부대"><img src="img/fish_piranha.png" alt="피라냐" loading="lazy"><b>피라냐</b><small><span class="gr gr2">레어</span> · 15~35cm</small></div><div class="card" data-g="3" title="잡으면 행운이 온다는 금빛 잉어"><img src="img/fish_golden_koi.png" alt="황금 잉어" loading="lazy"><b>황금 잉어</b><small><span class="gr gr3">에픽</span> · 60~120cm</small></div><div class="card" data-g="3" title="세상에서 가장 큰 물고기"><img src="img/fish_whale_shark.png" alt="고래상어" loading="lazy"><b>고래상어</b><small><span class="gr gr3">에픽</span> · 500~1200cm</small></div><div class="card" data-g="3" title="깊은 바다의 붉은 전설"><img src="img/fish_giant_squid.png" alt="대왕오징어" loading="lazy"><b>대왕오징어</b><small><span class="gr gr3">에픽</span> · 500~1300cm</small></div><div class="card" data-g="3" title="바다를 다스린다는 용"><img src="img/fish_sea_dragon.png" alt="청룡어" loading="lazy"><b>청룡어</b><small><span class="gr gr3">에픽</span> · 300~1000cm</small></div><div class="card" data-g="3" title="일곱 빛깔로 반짝이는 몸"><img src="img/fish_prism_fish.png" alt="프리즘 물고기" loading="lazy"><b>프리즘 물고기</b><small><span class="gr gr3">에픽</span> · 30~80cm</small></div><div class="card" data-g="3" title="4억 년을 살아온 살아있는 화석"><img src="img/fish_coelacanth.png" alt="실러캔스" loading="lazy"><b>실러캔스</b><small><span class="gr gr3">에픽</span> · 120~200cm</small></div><div class="card" data-g="4" title="바다 밑 궁전을 다스리는 붉은 용"><img src="img/fish_dragon_king.png" alt="용왕" loading="lazy"><b>용왕</b><small><span class="gr gr4">레전더리</span> · 400~1100cm</small></div><div class="card" data-g="4" title="배를 통째로 삼킨다는 심해의 괴물"><img src="img/fish_kraken.png" alt="크라켄" loading="lazy"><b>크라켄</b><small><span class="gr gr4">레전더리</span> · 600~1300cm</small></div><div class="card" data-g="4" title="불꽃처럼 타오르는 비늘"><img src="img/fish_phoenix_fish.png" alt="불사조 물고기" loading="lazy"><b>불사조 물고기</b><small><span class="gr gr4">레전더리</span> · 50~120cm</small></div><div class="card" data-g="5" title="세상이 시작될 때부터 있던 바다뱀"><img src="img/fish_leviathan.png" alt="리바이어던" loading="lazy"><b>리바이어던</b><small><span class="gr gr5">미스틱</span> · 900~1300cm</small></div><div class="card" data-g="5" title="별빛을 먹고 산다는 하늘의 잉어"><img src="img/fish_celestial_koi.png" alt="천상의 잉어" loading="lazy"><b>천상의 잉어</b><small><span class="gr gr5">미스틱</span> · 80~150cm</small></div></div>
 <p class="note">2026-12-08: 등급 이름을 일반·희귀·영웅·전설 → 커먼·언커먼·레어·에픽으로 바꾸고 레전더리·미스틱을 더했습니다. 물고기 도감 상세 판에 그 물고기를 <b>낚은 수</b>가 나옵니다(이날부터 셈, 그전에 등록한 것은 1부터).</p>
 <ul>
 <li><b>실제 크기</b>: 물고기 아이템은 실제 길이만큼 커집니다(1m ≈ 1블록). 바닥에 떨어뜨리면 최대 12블록(약 10.5m)까지 그대로 보이고, 2m 가 넘는 큰 놈은 두께 없는 그림 판으로 보입니다. 액자에 걸면 최대 6블록, 손에 들면 화면을 가리지 않게 적당히 줄어듭니다(인벤토리 칸 안에서는 보통 크기). 예전에 낚은 물고기도 접속할 때 새 크기로 고쳐집니다.</li>
@@ -176,13 +232,13 @@ td.m{color:var(--muted);font-size:13px}
 <li><b>콤보</b>: 45초 안에 다음 고기를 낚으면 콤보가 이어지고, 콤보마다 언커먼 이상(커먼이 아닌 것) 확률이 2%씩 올라갑니다(최대 50콤보 +100%: 레어 이상 약 7% → 11%). 10콤보마다 알림.</li>
 <li><b>꽝 (쓰레기)</b>: 물고기 입질에 아주 가끔(기본 2%, 콤보 1마다 +0.1% · 50콤보면 7%) 낡은 장화·젖은 신문지 같은 <b>쓰레기</b>가 걸립니다. 꽝이 걸리면 <b>콤보가 끊깁니다</b>. 바닐라 낚시의 보물(인챈트 북·이름표 등)과 원래 쓰레기는 지금도 그대로 낚입니다. 쓰레기 20종(흔한 14 · 드문 4 · 진귀 2)은 물고기 도감 <b>마지막 쪽 "쓰레기 도감"</b>에 모이고, 5종 코인 1,000 · 10종 [바다 청소부] · 전부 [고물상 사장님] + 리롤권 1장, 꽝 100번 업적은 [꽝의 달인]. 쓰레기도 수산물 상점에서 1~10 코인에 팔립니다.</li>
 <li><b>낚시 증강</b>: 침착한 손놀림(꽝이어도 50% 콤보 유지) · 느긋한 낚시꾼(콤보 시간 90초) · 큼직한 미끼(큰 놈 자주) · 연속 손맛(콤보 2씩) · 어종 감별사(언커먼 이상 +40%) · 보물 잠수부(보물 상자 2배) · 깨끗한 바다(꽝 없음 + 콤보 최대 100) · 전설의 부름(레어 이상 2배, 에픽 이상이면 보물 상자 추가). 행운의 낚싯바늘은 꽝 확률도 절반으로 줄여 줍니다.</li>
-<li><b>보물 상자</b>: 낚을 때 약 0.8%(콤보가 높을수록 조금 더)로 보물 상자가 걸립니다. 손에 들고 우클릭하면 상자 창이 열리고 가운데 줄에서 상품 그림이 흘러가다 ▼ 칸에 멈추는 룰렛이 돌아 코인·리롤권·리롤 포인트·보호 주문서·에픽 물고기 중 하나가 나오고, 아주 드물게 <b>잭팟 코인 50,000</b>. 상자 창의 리롤권·보호 주문서 그림은 실제로 받는 아이템 그림과 같습니다(코인 수표는 금테 지폐, 리롤권은 보라 표, 보호 주문서는 방패 두루마리).</li>
+<li><img class="ic" src="img/fish_treasure_chest.png" alt=""><b>보물 상자</b>: 낚을 때 약 0.8%(콤보가 높을수록 조금 더)로 보물 상자가 걸립니다. 손에 들고 우클릭하면 상자 창이 열리고 가운데 줄에서 상품 그림이 흘러가다 ▼ 칸에 멈추는 룰렛이 돌아 코인·리롤권·리롤 포인트·보호 주문서·에픽 물고기 중 하나가 나오고, 아주 드물게 <b>잭팟 코인 50,000</b>. 상자 창의 리롤권·보호 주문서 그림은 실제로 받는 아이템 그림과 같습니다(코인 수표는 금테 지폐, 리롤권은 보라 표, 보호 주문서는 방패 두루마리).</li>
 <li><b>물고기 도감</b>: 성장 수첩 <code>물고기</code> 탭(<code>/수첩 물고기</code>). 종마다 최고 기록이 남고, 10·20·30·40종·전부 등록 보상(30종 [낚시 애호가], 전부 [어류 박사]).</li>
 <li><b>판매</b>: 수산물 상점 첫 카드 "도감 물고기"에서 우클릭 1마리 · Shift+우클릭 전부, 또는 소지품의 물고기를 누르면 팝니다. 값은 등급과 크기로 정해집니다(일반 4~10 · 희귀 20~50 · 영웅 100~250 · 전설 1,000~2,500 코인, 물고기 설명에 판매가 표시).</li>
 <li><b>주간 월척</b>: <code>/월척</code> — 이번 주 한 마리 최고 무게 순위. 월요일 0시 정산, 1위 코인 30,000 + 기간 칭호 [강태공], 2~3위 코인 15,000 / 8,000 + [월척 낚시꾼]. 남의 1위를 넘으면 서버에 알림.</li>
 </ul>
 
-<h2 id="ranking">주간 랭킹·칭호</h2>
+<h2 id="ranking"><span class="num"><a href="#toc">8.</a></span>주간 랭킹·칭호</h2>
 <ul>
 <li>주간 경험치는 <b>월요일 00:00</b>부터 다음 월요일 00:00 전까지 쌓인 양입니다.</li>
 <li>매주 월요일 00:00에 분야별 1위가 <b>주간 칭호</b>를 받고, 지난주 칭호는 회수됩니다. 서버가 꺼져 있었으면 켤 때 정산합니다.</li>
@@ -198,10 +254,10 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>사냥</td><td>[★주간 사냥왕]</td></tr>
 </table>
 
-<h2 id="hof">명예의 전당</h2>
+<h2 id="hof"><span class="num"><a href="#toc">9.</a></span>명예의 전당</h2>
 <p>분야별로 주간 1위를 몇 번 했는지 영구히 누적합니다. 칭호 승계로 칭호를 못 받았더라도 실제 1위였다면 1회로 셉니다. 같은 주를 다시 정산해도 두 번 세지 않습니다.</p>
 
-<h2 id="supporter">후원·수령함</h2>
+<h2 id="supporter"><span class="num"><a href="#toc">10.</a></span>후원·수령함</h2>
 <p>운영자가 <code>/후원지급</code>으로 등록하면 30일 동안 후원자가 됩니다. 이미 후원 중이면 남은 기간에 30일이 더해집니다.</p>
 <table>
 <tr><th>등급</th><th>매일 받는 리롤권</th><th>칭호</th></tr>
@@ -215,7 +271,8 @@ td.m{color:var(--muted);font-size:13px}
 <li><b>포인트로 받기</b>: 전부 리롤 포인트로 바꿉니다(인벤토리 공간 불필요).</li>
 </ul>
 
-<h2 id="spawn">스폰·Shift+F 메뉴</h2>
+<h2 id="spawn"><span class="num"><a href="#toc">11.</a></span>스폰·Shift+F 메뉴</h2>
+<figure class="fig"><img src="img/spawn_plaza.webp" alt="스폰 광장(증강 성소) 건물들" loading="lazy"><figcaption>스폰 광장(증강 성소) 건물들</figcaption></figure>
 <p>스폰은 공허 위에 떠 있는 <b>증강 성소</b>(별도 월드 <code>spawn</code>)입니다. 지름 약 150칸의 하늘 섬으로, 가운데는 석회암·청동·점판암으로 지은 성소, 둘레는 돌 포장 거리에 저마다 다른 건물이 선 작은 마을입니다. 건물은 모두 안까지 꾸며져 있어 들어가 볼 수 있습니다. 기존 월드는 그대로 야생입니다.</p>
 <ul>
 <li><b>한 줄 배치</b>: 남쪽 도착 지점에서 북쪽을 보면 흰 개선문(도착 문) → 가운데 성소 → 거대 포탈이 일직선으로 보입니다. 바닥은 평평하고 제단 단은 반 칸씩이라 그냥 걸어가면 됩니다.</li>
@@ -234,7 +291,7 @@ td.m{color:var(--muted);font-size:13px}
 <li><b>야생으로</b>(명령어·북쪽 보라색 포탈·메뉴): 갈 때마다 야생 월드 스폰에서 2,000칸 안의 <b>무작위 안전한 땅</b>에 떨어집니다 (물·용암·나뭇잎 위는 피함). 정해진 곳으로 돌아오려면 홈을 쓰세요. 야생 난이도는 <b>보통</b>입니다 (광장은 평화).</li>
 <li>스폰에서는 블록을 부수거나 놓을 수 없고, 피해·허기·몬스터가 없습니다. 섬 가장자리에는 <b>투명 벽</b>이 있어 떨어지지 않고, 그래도 밖으로 나가면 스폰으로 돌아옵니다.</li>
 </ul>
-<h3>서버 규칙</h3>
+<h3 id="s-11-1"><span class="num"><a href="#toc">11.1.</a></span>서버 규칙</h3>
 <ul>
 <li><b>렉 유발 아이템 금지</b>: 호퍼·호퍼 광산 수레·관측기·피스톤·발사기·공급기·레드스톤 가루/횃불/블록·중계기·비교기·햇빛 감지기·스컬크 감지체·제작기는 설치도 제작도 할 수 없습니다(이미 월드에 있는 블록은 그대로).</li>
 <li><b>인벤세이브</b>: 모든 월드(야생·네더·엔드·마을·스폰)에서 죽어도 소지품과 경험치 레벨이 그대로 남습니다.</li>
@@ -242,9 +299,13 @@ td.m{color:var(--muted);font-size:13px}
 <li><b>주민이 생기지 않습니다</b>: 번식·마을 생성·좀비 주민 치료·떠돌이 상인 모두 막힙니다. 마을에 원래 있던 주민 중 거래한 적 없고 이름표도 없는 주민은 정리됩니다.</li>
 </ul>
 <p><b>새 블록</b>: 스폰의 새 블록은 리소스팩이 소리 블록 그림을 바꿔 그린 것입니다. 스폰 밖에서 플레이어가 놓은 소리 블록은 평범한 소리 블록 그대로입니다.</p>
-<h3>화면 양옆 안내판</h3>
+<h3 id="s-11-2"><span class="num"><a href="#toc">11.2.</a></span>화면 양옆 안내판</h3>
+<figure class="fig s"><img src="img/spawn_wall.webp" alt="광장 외벽" loading="lazy"><figcaption>광장 외벽</figcaption></figure>
 <p>리소스팩 화면(메뉴·수첩·상점·보스 원정·생활 레벨·증강 선택)은 가운데 창 <b>양옆 빈 곳</b>에 짧은 안내판이 붙습니다. 가운데에는 꼭 필요한 글자만 남기고, "어떻게 하나요?"·"지금 내 상태"는 양옆에서 봅니다. 예: 상점 = 왼쪽 사고팔기 방법 · 오른쪽 내 지갑, 보스 원정 = 왼쪽 점수 올리기 · 오른쪽 원정 규칙, 생활 레벨 = 이번 주 1위 · 올리는 법.</p>
-<h3>Shift+F 메뉴</h3>
+<h3 id="s-11-3"><span class="num"><a href="#toc">11.3.</a></span>Shift+F 메뉴</h3>
+<div class="pair"><figure class="wide"><img src="img/gui_menu_new.webp" alt="처음 접속한 사람의 메뉴" loading="lazy"><figcaption>처음 접속한 사람의 메뉴</figcaption></figure>
+<figure class="wide"><img src="img/gui_menu.webp" alt="길라잡이를 마친 뒤의 메뉴" loading="lazy"><figcaption>길라잡이를 마친 뒤의 메뉴</figcaption></figure>
+</div>
 <p><b>웅크린 채 F</b>(손 바꾸기 키)를 누르거나 <code>/메뉴</code>로 엽니다. 증강 선택 화면처럼 전체 화면 그림으로 보이고, 소지품은 잠시 맡아 두었다가 닫으면 돌려줍니다.</p>
 <p>메뉴는 <b>모든 기능의 입구</b>입니다. 한 줄이 한 묶음이고, 같은 줄은 같은 색입니다.</p>
 <table>
@@ -256,12 +317,13 @@ td.m{color:var(--muted);font-size:13px}
 </table>
 <p>타일 다섯 줄이 붙어 있고(다섯째 줄: <b>거래소 · 의뢰 게시판 · 생활 도감</b>, 2026-12-07) 맨 아래 금빛 띠에 <b>보유 코인</b>이 크게 나옵니다. 왼쪽 <b>내 정보</b>에는 <b>장비 점수</b>, <b>생활 레벨 합계</b>와 농사·낚시·벌목·채광·사냥 레벨, 출석 일수가 나옵니다. 오른쪽 <b>보유 증강</b>에는 증강 n/최대와 <b>다음 증강까지 남은 시간</b>, 지금 가진 증강 이름(등급 색)이 나열됩니다. 오늘·주간 임무와 길라잡이는 화면 오른쪽 사이드바(성장 수첩)에 늘 나오므로 메뉴에서는 뺐습니다(2026-12-08). 양옆 글씨는 대장간 확률표와 같은 <b>갈무리11 굵은 글꼴</b>이고 제목 줄(장비 점수·생활 레벨·증강 n/최대)은 더 크게 나옵니다. 주간 랭킹은 생활 레벨 화면 안으로 옮겼습니다(<code>/랭킹</code> 명령은 그대로).</p>
 
-<h2 id="shop">코인·NPC 상점</h2>
+<h2 id="shop"><span class="num"><a href="#toc">12.</a></span>코인·NPC 상점</h2>
+<figure class="fig s"><img src="img/spawn_shops.webp" alt="광장의 NPC 상점 건물" loading="lazy"><figcaption>광장의 NPC 상점 건물</figcaption></figure>
 <p>서버 화폐는 <b>코인</b>입니다(정수). 처음 접속하면 <b>500 코인</b>을 받습니다. 코인은 상점 판매·현상금·수표·생활 레벨업 보상 등으로 법니다. Vault 를 쓰는 다른 플러그인에도 같은 잔액이 보입니다.</p>
 <ul>
 <li><code>/코인</code> 내 잔액 · <code>/코인 &lt;플레이어&gt;</code> · <code>/코인 보내기 &lt;플레이어&gt; &lt;금액&gt;</code>(접속 중인 사람만) · <code>/코인 순위</code></li>
 </ul>
-<h3>상점 이용법</h3>
+<h3 id="s-12-1"><span class="num"><a href="#toc">12.1.</a></span>상점 이용법</h3>
 <p>상점은 <b>스폰의 NPC</b>를 우클릭해서만 엽니다. 둘레 6채(잡화·광물·농산물·수산물·목재·전리품)와 제단 앞의 증강 상인이 있고, NPC마다 상점에 맞는 옷(광부 안전모, 농부 밀짚모자, 어부 우비, 나무꾼 체크 셔츠, 사냥꾼 두건, 증강 상인 프리즘 두건 등)을 입고 있습니다.</p>
 <p>리소스팩 화면에서는 상품이 <b>카드</b>로 보입니다. 한 쪽에 15개, 카드마다 아이콘과 <span style="color:#b8860b">구매가</span>·<span style="color:#2e8b57">판매가</span>(내 상점 증강 적용, 보라색이면 할인·보너스 적용 중)가 적혀 있고, 카드 어디를 눌러도 됩니다. 왼쪽 아래 금덩이는 내 코인, 오른쪽 아래 화살표는 다음 쪽(우클릭은 앞 쪽)입니다.</p>
 <ul>
@@ -271,9 +333,9 @@ td.m{color:var(--muted);font-size:13px}
 <li>상점 증강이 자동 적용됩니다: 구매 할인(알뜰한 쇼핑 5%·VIP 할인권 15%·거상의 계약 25%), 판매가 보너스(상인의 눈 5%·황금 거래 15%·거상의 계약 30%).</li>
 <li>판매가는 구매가의 약 1/4 이라 사서 되팔아 이득을 볼 수 없습니다. 기준: 광산 1시간 ≈ 3,000 코인, 리롤권 1장 = 5,000 코인.</li>
 </ul>
-<h3>가격표 (1개당 코인, 기본값)</h3>
+<h3 id="s-12-2"><span class="num"><a href="#toc">12.2.</a></span>가격표 (1개당 코인, 기본값)</h3>
 <p>운영자는 <code>plugins/Augment/shops.yml</code>에서 물건·가격을 바꿀 수 있습니다(서버 재시작 후 반영).</p>
-<h3>잡화점</h3>
+<h3 id="s-12-3"><span class="num"><a href="#toc">12.3.</a></span>잡화점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td><code>torch</code></td><td>2</td><td>-</td></tr>
@@ -306,7 +368,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>firework_rocket</code></td><td>12</td><td>-</td></tr>
 <tr><td><code>experience_bottle</code></td><td>25</td><td>-</td></tr>
 </table>
-<h3>광물 상점</h3>
+<h3 id="s-12-4"><span class="num"><a href="#toc">12.4.</a></span>광물 상점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td><code>coal</code></td><td>12</td><td>3</td></tr>
@@ -330,7 +392,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>netherite_scrap</code></td><td>-</td><td>400</td></tr>
 <tr><td><code>netherite_ingot</code></td><td>-</td><td>1,800</td></tr>
 </table>
-<h3>농산물 상점</h3>
+<h3 id="s-12-5"><span class="num"><a href="#toc">12.5.</a></span>농산물 상점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td><code>wheat</code></td><td>-</td><td>2</td></tr>
@@ -356,7 +418,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>honey_bottle</code></td><td>-</td><td>6</td></tr>
 <tr><td><code>bone_meal</code></td><td>2</td><td>-</td></tr>
 </table>
-<h3>수산물 상점</h3>
+<h3 id="s-12-6"><span class="num"><a href="#toc">12.6.</a></span>수산물 상점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td><code>cod</code></td><td>-</td><td>4</td></tr>
@@ -372,7 +434,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>kelp</code></td><td>-</td><td>1</td></tr>
 <tr><td><code>fishing_rod</code></td><td>40</td><td>-</td></tr>
 </table>
-<h3>목재 상점</h3>
+<h3 id="s-12-7"><span class="num"><a href="#toc">12.7.</a></span>목재 상점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td><code>oak_log</code></td><td>8</td><td>2</td></tr>
@@ -395,7 +457,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>cherry_sapling</code></td><td>6</td><td>-</td></tr>
 <tr><td><code>mangrove_propagule</code></td><td>6</td><td>-</td></tr>
 </table>
-<h3>전리품 상점</h3>
+<h3 id="s-12-8"><span class="num"><a href="#toc">12.8.</a></span>전리품 상점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td><code>rotten_flesh</code></td><td>-</td><td>1</td></tr>
@@ -419,19 +481,22 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>totem_of_undying</code></td><td>-</td><td>200</td></tr>
 <tr><td><code>arrow</code></td><td>1</td><td>-</td></tr>
 </table>
-<h3>증강 상점</h3>
+<h3 id="s-12-9"><span class="num"><a href="#toc">12.9.</a></span>증강 상점</h3>
 <table>
 <tr><th>물건</th><th>구매가</th><th>판매가</th></tr>
 <tr><td>리롤권</td><td>5,000</td><td>-</td></tr>
 <tr><td>리롤 포인트</td><td>5,000</td><td>-</td></tr>
 </table>
 
-<h2 id="forge">장비 강화 (대장간)</h2>
+<h2 id="forge"><span class="num"><a href="#toc">13.</a></span>장비 강화 (대장간)</h2>
+<figure class="fig"><img src="img/gui_forge.webp" alt="대장간 화면. 가운데 망치를 눌러 두드린다" loading="lazy"><figcaption>대장간 화면. 가운데 망치를 눌러 두드린다</figcaption></figure>
 <p>스폰 지점 오른쪽 <b>대장간</b>의 대장장이를 우클릭하면 강화 창이 열립니다. <b>네더라이트 검·투구·흉갑·각반·부츠</b>를 +0 부터 <b>+100</b> 까지 강화할 수 있습니다. 아래 소지품의 장비를 클릭해 올려놓고 <b>강화하기</b> 버튼을 누르면 한 번 두드립니다(장비는 소지품에 그대로 있고 결과만 적용).</p>
 <p class="note">2026-12-06: <b>다이아 검·갑옷도 대장간에 올릴 수 있습니다.</b> 다이아 장비를 클릭해 올려놓고 <b>승급하기</b>(3,000 코인)를 누르면 형판·고대 잔해 없이 바로 <b>네더라이트</b>로 바뀝니다 (인챈트·이름 그대로). 다이아는 광물 상점에서 살 수 있습니다.</p>
 <p class="note">2026-12-08: 강화한 장비는 인벤토리·단축바 칸 <b>왼쪽 위에 +29 처럼 강화 수치</b>가 나옵니다(아래는 내구도 막대에 가려서 왼쪽 위로 옮김)(리소스팩 필요). 색은 이름과 같은 단계 색(흰 → 초록 +10 → 하늘 +30 → 보라 +50 → 주황 +70 → 빨강 +90 → 분홍 +100). 갑옷 장식(트림)은 그대로 보입니다.</p>
 <p>리소스팩 화면: 장비 아래에 성공 · 대성공 · 유지 · 하락 · 파괴 <b>확률이 테두리 없이 숫자로만</b> 나오고(단위 %), 그 아래 주황 알 9개가 <b>열기</b> 게이지(다 차면 광열), 맨 아래는 웹 버튼처럼 생긴 큰 버튼 셋 — <b>보호 켬/끔</b> · <b>강화하기</b>(흔적이면 복구하기) · <b>계승석</b>. 회색 버튼은 지금 못 누르거나 꺼진 것입니다. 내 코인과 비용은 강화하기 버튼에 마우스를 올리면 보입니다.</p>
-<h3>결과 5가지</h3>
+<h3 id="s-13-1"><span class="num"><a href="#toc">13.1.</a></span>결과 5가지</h3>
+<figure class="fig s"><img src="img/forge_words.webp" alt="보호 주문서가 파괴를 막으면 '보호', 유지되면 '유지'" loading="lazy"><figcaption>보호 주문서가 파괴를 막으면 '보호', 유지되면 '유지'</figcaption></figure>
+<figure class="fig xs"><img src="img/item_protect_scroll.png" alt="강화 보호 주문서" loading="lazy"><figcaption>강화 보호 주문서</figcaption></figure>
 <p>두드릴 때마다 단계 구간의 제비 중 하나가 뽑힙니다: <span style="color:#2e8b57">성공 +1</span> · <span style="color:#1e90ff">대성공 +2</span> · 유지 · <span style="color:#b8860b">하락 -1</span> · <span style="color:#c0392b">파괴</span>. 창의 다섯 칸에 지금 확률이 개수로 표시됩니다. 장비 위에는 이번 도전 단계(<b>+15 → +16</b>)가, 두드린 뒤에는 장비 양옆 불꽃 바깥에 <b>결과 글씨</b>(성공·대박·유지·하락·파괴)가 결과 색으로 크게 나타나 다음 결과가 나올 때까지 남습니다. 글씨에 마우스를 올리면 최근 5번 기록을 볼 수 있습니다. 리소스팩을 쓰면 창 왼쪽에 <b>단계별 확률표</b>(+0~+90, 성공·대성공·유지·하락·파괴 %)가, 오른쪽에 결과·광열·보호 주문서·계승석 안내가 늘 펼쳐져 있습니다.</p>
 <table>
 <tr><th>단계</th><th>성공</th><th>대성공</th><th>유지</th><th>하락</th><th>파괴</th><th>1회 비용</th></tr>
@@ -454,7 +519,8 @@ td.m{color:var(--muted);font-size:13px}
 <li><b>부서진 흔적 · 복구</b>: 파괴된 장비는 사라지지 않고 <b>부서진 흔적</b>으로 남습니다 (금 가고 두 동강 난 전용 그림, 검은 피해 0, 갑옷은 착용 불가, 모루·대장장이 작업대·숫돌에 못 씀). 대장간에 흔적을 올려놓고 <b>강화 안 된(+0) 같은 종류의 네더라이트 장비</b>를 소지품에 넣은 뒤 모루를 누르면, 재료 장비를 써서 흔적의 <b>인챈트·갑옷 장식·직접 붙인 이름</b>이 그대로 돌아옵니다. 강화 단계는 +0 부터 — 남은 계승석으로 일부를 되찾을 수 있어요.</li>
 <li>+50 이상 새 10단계에 오르거나 +30 이상 장비가 부서지면 서버 전체에 알림이 갑니다. +50 부터 장비가 반짝입니다.</li>
 </ul>
-<h3>능력치</h3>
+<h3 id="s-13-2"><span class="num"><a href="#toc">13.2.</a></span>능력치</h3>
+<figure class="fig s"><img src="img/enh_overlay.webp" alt="강화 단계는 아이템 칸 위에 숫자로 보인다" loading="lazy"><figcaption>강화 단계는 아이템 칸 위에 숫자로 보인다</figcaption></figure>
 <p><b>검 공격력은 강화 1번마다 오르고, 높은 단계일수록 한 번에 더 많이 오릅니다</b> (하이리스크 하이리턴). 공식: 공격력 +(0.15×단계 + 0.002×단계²).</p>
 <table>
 <tr><th>단계</th><th>+1</th><th>+10</th><th>+20</th><th>+30</th><th>+50</th><th>+70</th><th>+100</th></tr>
@@ -478,16 +544,16 @@ td.m{color:var(--muted);font-size:13px}
 </table>
 <p>운영자는 <code>config.yml</code> 의 <code>enhance</code> 에서 확률표·비용·광열·계승 비율·주문서 가격을 바꿀 수 있습니다.</p>
 
-<h2 id="boss">보스 원정</h2>
+<h2 id="boss"><span class="num"><a href="#toc">14.</a></span>보스 원정</h2>
 <p>스폰 지점 왼쪽(서쪽) 흑요석 문 앞의 <b>원정대장</b>을 우클릭하면 보스 원정 창이 열립니다. 보스는 모두 <b>12종</b>입니다. 리소스팩이 있으면 한 쪽에 보스 3D 초상 카드 3장씩(아래 <b>◀ ▶</b> 로 4쪽을 넘김)이 나오고, 카드를 누르면 바로 들어갑니다. 왼쪽 안내판엔 내 장비 점수·권장 점수·파티 초대 방법, 오른쪽엔 목숨·제한 시간·주 1회 규칙이 나옵니다. 창은 내 점수로 도전할 만한 가장 센 보스가 있는 쪽에서 열립니다. 보스를 누르면 스폰 월드 먼 곳에 있는 그 보스의 투기장으로 이동합니다. 보스마다 투기장이 하나라 한 번에 한 원정대만 싸울 수 있습니다.</p>
 <p class="note">2026-12-06: 보스가 주문을 외우거나 무언가를 던질 때 몸이 부들부들 떨리던 동작을 고쳤습니다 (느리고 작은 흔들림으로, 반복 던지기는 끝에서 천천히 팔을 내림).</p>
-<h3>혼자 / 파티</h3>
+<h3 id="s-14-1"><span class="num"><a href="#toc">14.1.</a></span>혼자 / 파티</h3>
 <ul>
 <li><b>혼자</b> 들어가면 혼자 싸웁니다.</li>
 <li><b>파티</b>는 밖에서 <code>/파티 초대 &lt;플레이어&gt;</code>로 맺습니다(최대 4명). 파티장이 원정대장에서 보스를 고르면 접속 중인 파티원 전원이 같이 들어갑니다. 파티원은 입장 버튼을 누를 수 없습니다.</li>
 <li>인원이 많을수록 보스가 받는 피해가 줄어 그만큼 단단해집니다 (2명 ÷1.6, 3명 ÷2.2, 4명 ÷2.8). 투기장 안에서 파티원끼리는 때릴 수 없습니다.</li>
 </ul>
-<h3>규칙</h3>
+<h3 id="s-14-2"><span class="num"><a href="#toc">14.2.</a></span>규칙</h3>
 <ul>
 <li>보스마다 <b>주 1회</b>만 잡을 수 있습니다. 매주 <b>월요일 0시</b>(한국 시간)에 초기화. 파티원 중 한 명이라도 이번 주에 그 보스를 잡았으면 파티 전체가 들어갈 수 없습니다.</li>
 <li>제한 시간 <b>10분</b>. 넘기면 보스가 폭주해 실패합니다.</li>
@@ -497,10 +563,11 @@ td.m{color:var(--muted);font-size:13px}
 <li>투기장 안에서는 <b>흡혈·처치 회복이 절반</b>입니다 (흡혈 군주, 흡혈귀의 갈증, 응급처치, 강화 검 흡혈·처치 회복).</li>
 <li>화면 맨 위에 메이플식 <b>보스 체력바</b>(초상, 여러 색 줄, 남은 줄 수 xN)가, 그 아래에 남은 목숨·시간·체력 %가 나옵니다. 리소스팩이 없으면 빨간 보스바로 나옵니다.</li>
 </ul>
-<h3>장비 점수</h3>
+<h3 id="s-14-3"><span class="num"><a href="#toc">14.3.</a></span>장비 점수</h3>
 <p class="note">검 하나만 +20 으로 올려도 장비 점수 20 (첫 보스 권장 점수)이 됩니다.</p>
 <p><b>장비 점수 = 소지품에서 가장 높은 강화 네더라이트 검 단계 + 입은 갑옷 4부위 강화 평균.</b> 보스마다 권장 점수가 있고, 모자라도 들어갈 수는 있지만 힘듭니다.</p>
-<h3>보스</h3>
+<h3 id="s-14-4"><span class="num"><a href="#toc">14.4.</a></span>보스</h3>
+<div class="gal bossgal"><a href="#b-golem"><div class="card"><img src="img/boss_golem.png" alt="용암 골렘" loading="lazy"><b>용암 골렘</b><small>권장 점수 20</small></div></a><a href="#b-knight"><div class="card"><img src="img/boss_knight.png" alt="해골 기사" loading="lazy"><b>해골 기사</b><small>권장 점수 40</small></div></a><a href="#b-watcher"><div class="card"><img src="img/boss_watcher.png" alt="심연의 감시자" loading="lazy"><b>심연의 감시자</b><small>권장 점수 60</small></div></a><a href="#b-frost"><div class="card"><img src="img/boss_frost.png" alt="서리 여왕" loading="lazy"><b>서리 여왕</b><small>권장 점수 75</small></div></a><a href="#b-treant"><div class="card"><img src="img/boss_treant.png" alt="고대 수호목" loading="lazy"><b>고대 수호목</b><small>권장 점수 90</small></div></a><a href="#b-plague"><div class="card"><img src="img/boss_plague.png" alt="역병 군주" loading="lazy"><b>역병 군주</b><small>권장 점수 105</small></div></a><a href="#b-storm"><div class="card"><img src="img/boss_storm.png" alt="폭풍 거인" loading="lazy"><b>폭풍 거인</b><small>권장 점수 120</small></div></a><a href="#b-tide"><div class="card"><img src="img/boss_tide.png" alt="심해 군주" loading="lazy"><b>심해 군주</b><small>권장 점수 135</small></div></a><a href="#b-clock"><div class="card"><img src="img/boss_clock.png" alt="태엽 거신" loading="lazy"><b>태엽 거신</b><small>권장 점수 150</small></div></a><a href="#b-blood"><div class="card"><img src="img/boss_blood.png" alt="핏빛 군주" loading="lazy"><b>핏빛 군주</b><small>권장 점수 160</small></div></a><a href="#b-dragon"><div class="card"><img src="img/boss_dragon.png" alt="멸망의 용" loading="lazy"><b>멸망의 용</b><small>권장 점수 170</small></div></a><a href="#b-prism"><div class="card"><img src="img/boss_prism.png" alt="프리즘 군주" loading="lazy"><b>프리즘 군주</b><small>권장 점수 180</small></div></a></div>
 <p>열두 보스 모두 리소스팩으로 만든 3D 모델이고, 보스마다 패턴과 투기장이 다릅니다. 모든 공격은 바닥 경고나 화면 안내가 먼저 뜨므로 보고 피하면 됩니다.</p>
 <p><b>기술 효과</b>: 보스마다 전용 도트 그림이 있습니다. 바닥 경고 원에는 보스 무늬(용암 금·룬·눈·눈꽃·잎·거품·번개·물결·시계·핏방울·불꽃·육망성)가 그려지고, <b>안쪽 원판이 차오르다 꽉 차는 순간 터집니다</b>. 터질 때·떨어지는 낙석(고드름·톱니·핏방울…)·퍼지는 고리도 보스마다 모양이 다릅니다. 광선·휩쓸기·돌진·브레스 같은 선·부채꼴 기술도 보스 색 띠·부채꼴이 바닥에 깔리고, 독 웅덩이·반격 범위 같은 원도 보스 무늬로 표시됩니다. 기존 파티클은 그대로 함께 나옵니다. 리소스팩을 안 쓰는 사람이 투기장에 있으면 도트 효과는 꺼집니다.</p>
 <p><b>관통 피해</b>: 모든 보스는 피해의 일부(골렘 10% ~ 프리즘 군주 50%)가 <b>방어구를 무시</b>합니다. 갑옷·보호 인챈트만으로는 버티기 어렵고, 패턴을 피해야 합니다.</p>
@@ -521,7 +588,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>멸망의 용</td><td>170</td><td>36줄</td><td>날개 달린 용, 떠 있음. 용의 둥지: 현무암·용암·금 더미</td><td>블레이즈 2</td></tr>
 <tr><td>프리즘 군주</td><td>180</td><td>40줄</td><td>마름모 수정 몸에 금 후광, 주위에 수정 조각이 떠 있음. 수정 신전: 석영·자수정. 앞선 보스들의 기술을 따라 함</td><td>엔더마이트 4</td></tr>
 </table>
-<h4>용암 골렘 — 느리고 묵직한 한 방</h4>
+<h4 id="b-golem">용암 골렘 — 느리고 묵직한 한 방</h4>
+<img class="bimg" src="img/boss_golem.png" alt="용암 골렘" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>휘두르기</td><td>앞쪽 부채꼴 빨간 점, 팔을 뒤로 젖힘</td><td>옆이나 뒤로 빠지기</td></tr>
@@ -530,7 +598,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>낙석</td><td>포효 후 발밑 빨간 원 (2초)</td><td>원 밖으로</td></tr>
 <tr><td>대지 균열</td><td>골렘에서 플레이어 쪽으로 빨간 줄</td><td>줄에서 <b>옆으로</b> 비켜서기 (분출이 줄을 따라 달려옴)</td></tr>
 </table>
-<h4>해골 기사 — 빠른 검사</h4>
+<h4 id="b-knight">해골 기사 — 빠른 검사</h4>
+<img class="bimg" src="img/boss_knight.png" alt="해골 기사" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>3연속 베기</td><td>부채꼴 3번 (좌·우·내려베기), 한 번마다 한 발 다가옴</td><td>부채꼴 밖으로. 세 번째가 가장 길고 아픔</td></tr>
@@ -538,7 +607,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>방패 자세</td><td>방패를 들고 천천히 돌아봄 (약 3.5초)</td><td>앞에서 치면 <b>막힘</b>, <b>뒤에서 치면 1.6배</b>. 끝에 주변 반격(빨간 원) — 원 밖으로</td></tr>
 <tr><td>영혼 검 낙하</td><td>투기장을 가로지르는 하늘색 줄 3개 (2페이즈 4개)</td><td>줄 밖으로</td></tr>
 </table>
-<h4>심연의 감시자 — 떠 있는 눈</h4>
+<h4 id="b-watcher">심연의 감시자 — 떠 있는 눈</h4>
+<img class="bimg" src="img/boss_watcher.png" alt="심연의 감시자" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>조준 광선</td><td>보라 줄이 나를 따라오다 빨갛게 고정</td><td>빨개지면 옆으로 (2페이즈 2번)</td></tr>
@@ -547,7 +617,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>시선</td><td>화면에 "시선" + 카운트다운</td><td>끝날 때 <b>보스를 보지 않기</b>(등 돌리기). 보면 피해 + 어둠·느려짐</td></tr>
 <tr><td>중력 붕괴</td><td>가운데로 순간이동, 빨간 원 + 끌어당김</td><td>끌려가지 않게 원 밖으로 달리기</td></tr>
 </table>
-<h4>서리 여왕 — 눈보라와 얼음</h4>
+<h4 id="b-frost">서리 여왕 — 눈보라와 얼음</h4>
+<img class="bimg" src="img/boss_frost.png" alt="서리 여왕" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>눈보라</td><td>화면에 "눈보라" + 빛나는 하늘색 원 3개 (약 3.5초)</td><td>끝날 때 <b>빛나는 원 안</b>에 있기. 밖이면 피해 + 얼어붙음·느려짐</td></tr>
@@ -556,7 +627,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>얼음 창</td><td>여왕 위에 얼음 창이 생기고, 나를 따라오는 하늘색 줄이 빨개지면 날아옴</td><td>빨개지면 줄에서 옆으로 (2페이즈는 양옆으로 두 개 더)</td></tr>
 <tr><td>절대영도</td><td>화면에 "절대영도", 바깥에서 얼음 가시가 조여 옴 (약 3초)</td><td><b>끝날 때 멈춰 서기</b>(점프도 안 됨). 움직이면 얼음에 갇히고 큰 피해</td></tr>
 </table>
-<h4>고대 수호목 — 뿌리와 숲</h4>
+<h4 id="b-treant">고대 수호목 — 뿌리와 숲</h4>
+<img class="bimg" src="img/boss_treant.png" alt="고대 수호목" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>뿌리 속박</td><td>발밑 초록 원 (1.5초)</td><td>원 밖으로. 맞으면 2초 동안 거의 못 움직임</td></tr>
@@ -565,7 +637,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>대지 밟기</td><td>보스 앞에서 나 쪽으로 이어지는 발자국 원 5개, 하나씩 쿵</td><td>발자국 줄에서 옆으로 비켜서기</td></tr>
 <tr><td>도토리 폭탄</td><td>초록 원 위로 커다란 도토리가 떨어짐</td><td>원 밖으로. 떨어진 자리에 <b>가시덤불</b>이 6초 남음 (느려짐 + 피해)</td></tr>
 </table>
-<h4>역병 군주 — 독</h4>
+<h4 id="b-plague">역병 군주 — 독</h4>
+<img class="bimg" src="img/boss_plague.png" alt="역병 군주" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>독안개</td><td>내 자리와 주변에 초록 원</td><td>원 밖으로. 터진 뒤 <b>독 웅덩이</b>가 8~11초 남음 (밟으면 피해 + 독)</td></tr>
@@ -574,7 +647,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>쥐떼</td><td>투기장을 가로지르는 초록 줄 여러 개</td><td>줄 <b>사이</b>에 서기. 쥐가 지나갈 때 점프해도 됨</td></tr>
 <tr><td>독 플라스크</td><td>병이 포물선으로 날아오고 떨어질 자리에 초록 원 (2~3번)</td><td>원 밖으로. 깨진 자리에 독 웅덩이</td></tr>
 </table>
-<h4>폭풍 거인 — 번개와 바람</h4>
+<h4 id="b-storm">폭풍 거인 — 번개와 바람</h4>
+<img class="bimg" src="img/boss_storm.png" alt="폭풍 거인" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>연쇄 낙뢰</td><td>내 발밑에 노란 원이 계속 생김 (3번, 2페이즈 4번)</td><td><b>멈추지 말고 계속 움직이기</b></td></tr>
@@ -582,7 +656,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>회오리</td><td>투기장 가장자리에 회오리 2개(2페이즈 3개)가 생겨 천천히 쫓아옴 (약 8초)</td><td>달려서 피해 다니기. 닿으면 <b>하늘로 띄워짐</b></td></tr>
 <tr><td>번개 질주</td><td>나를 향한 노란 길이 빨개지면 번개처럼 순간 돌진 (3번, 2페이즈 4번)</td><td>길에서 옆으로. 지나간 자리는 <b>1.5초 감전</b> — 밟지 않기</td></tr>
 </table>
-<h4>심해 군주 — 바다</h4>
+<h4 id="b-tide">심해 군주 — 바다</h4>
+<img class="bimg" src="img/boss_tide.png" alt="심해 군주" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>해일</td><td>투기장 한쪽 끝에 파란 줄 + 하늘색 길(빈틈)</td><td>물의 벽이 오기 전에 <b>하늘색 길</b>에 서기</td></tr>
@@ -591,7 +666,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>물대포</td><td>눈에서 나오는 물줄기가 천천히 나를 따라옴 (2~3초)</td><td>보스 둘레를 계속 돌기. 맞으면 멀리 밀려남</td></tr>
 <tr><td>거품 감옥</td><td>보스에서 거품 6개(2페이즈 8개)가 퍼져 떠다님 (약 11초)</td><td>거품을 피하기. 닿으면 갇혀서 떠오름</td></tr>
 </table>
-<h4>태엽 거신 — 기계 장치</h4>
+<h4 id="b-clock">태엽 거신 — 기계 장치</h4>
+<img class="bimg" src="img/boss_clock.png" alt="태엽 거신" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>레이저 격자</td><td>4칸 간격 평행 줄, 주황 → 빨강 (2~3번, 다음 줄은 사이에 생김)</td><td>줄 사이에 서고, 다음 판엔 옆으로 2칸</td></tr>
@@ -600,7 +676,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>톱니바퀴</td><td>보스에서 나에게 굵은 주황 줄, 커다란 톱니가 굴러옴</td><td>옆으로. 벽에서 <b>한 번 튕겨 돌아옴</b> — 계속 보기</td></tr>
 <tr><td>포격</td><td>팔 포신에서 포탄이 날아오고 떨어질 자리에 주황 원 (3~4번)</td><td>원이 생기면 바로 비켜서기 (달리는 쪽을 앞질러 쏨)</td></tr>
 </table>
-<h4>핏빛 군주 — 흡혈귀</h4>
+<h4 id="b-blood">핏빛 군주 — 흡혈귀</h4>
+<img class="bimg" src="img/boss_blood.png" alt="핏빛 군주" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>그림자 이동 베기</td><td>연기와 함께 누군가의 등 뒤로 순간이동, 부채꼴 (3번, 2페이즈 4번)</td><td>부채꼴 밖으로</td></tr>
@@ -608,7 +685,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>핏빛 낫</td><td>부채꼴로 퍼지는 빨간 줄 5개(2페이즈 7개), 초승달이 날아감</td><td>줄 사이로. 낫이 <b>되돌아오니</b> 그대로 있기</td></tr>
 <tr><td>박쥐 떼</td><td>나를 향한 빨간 줄, 박쥐 무리가 날아옴 (3번, 2페이즈 4번)</td><td>줄에서 옆으로. 물리면 보스가 조금 회복</td></tr>
 </table>
-<h4>멸망의 용 — 날개와 불</h4>
+<h4 id="b-dragon">멸망의 용 — 날개와 불</h4>
+<img class="bimg" src="img/boss_dragon.png" alt="멸망의 용" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>화염 숨결</td><td>앞쪽 큰 부채꼴, 한쪽에서 반대쪽으로 쓸며 불을 뿜음</td><td><b>용의 뒤</b>로 돌아가기</td></tr>
@@ -617,7 +695,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>날개 돌풍</td><td>화면에 "날개 돌풍", 투기장 가장자리에 불길 (2초)</td><td><b>웅크리기(Shift)</b>로 버티기. 안 하면 바깥 불바다로 밀려남</td></tr>
 <tr><td>화염탄</td><td>입에서 불덩이가 날아오고 떨어질 자리에 빨간 원 (3~4번)</td><td>원 밖으로. 떨어진 자리에 불이 잠시 남음</td></tr>
 </table>
-<h4>프리즘 군주 — 모든 기술</h4>
+<h4 id="b-prism">프리즘 군주 — 모든 기술</h4>
+<img class="bimg" src="img/boss_prism.png" alt="프리즘 군주" loading="lazy">
 <table>
 <tr><th>패턴</th><th>예고</th><th>피하는 법</th></tr>
 <tr><td>프리즘 광선</td><td>세 갈래 무지개 줄이 돌기 시작 (2페이즈는 중간에 방향 바뀜)</td><td>빛줄기가 지나갈 때 <b>점프</b></td></tr>
@@ -642,7 +721,7 @@ td.m{color:var(--muted);font-size:13px}
 </table>
 <p>권장 점수(검 약 55% + 갑옷 약 45%)·날카로움 V·보호 IV 기준으로, 패턴을 피하며 혼자 약 3~5분에 잡히고 내려찍기 한 방이 체력의 1/3 쯤 되게 맞췄습니다.</p>
 <p>체력이 절반 이하가 되면 포효하며 <b>2페이즈</b>: 몸이 빛나고, 빨라지며, 패턴이 강해지고 부하가 나옵니다(피해 ×1.2).</p>
-<h3>보상 (보스마다 주 1회, 월요일 0시 초기화)</h3>
+<h3 id="s-14-5"><span class="num"><a href="#toc">14.5.</a></span>보상 (보스마다 주 1회, 월요일 0시 초기화)</h3>
 <p>코인은 원정대 인원수로 <b>나눠 받고(n빵)</b>, 주문서·계승석은 원정대 중 무작위 1명이 받습니다. 한 주에 한 번만 잡을 수 있으므로 연습 보상은 없습니다. 보상은 일부러 작게 두었습니다 — 성장의 중심은 생활로 버는 코인과 강화입니다.</p>
 <p><b>진행 예상</b> (생활로 시간당 약 5천 코인, 주 20시간): 골렘·기사 1주, 감시자 2주, 서리 여왕 3주, 수호목 4주, 역병 6주, 폭풍 8주, 심해 11주, 태엽 14주, 핏빛 15주, 용 17주, 프리즘 군주 약 19주(4~5달). 주 10시간이면 프리즘까지 약 6달.</p>
 <table>
@@ -661,7 +740,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>프리즘 군주</td><td>45,000</td><td>1장</td><td>35% · +40</td></tr>
 </table>
 
-<h2 id="growth">성장 수첩 (길라잡이·임무·출석·도감·업적·칭호)</h2>
+<h2 id="growth"><span class="num"><a href="#toc">15.</a></span>성장 수첩 (길라잡이·임무·출석·도감·업적·칭호)</h2>
+<figure class="fig"><img src="img/gui_book_todo.webp" alt="성장 수첩 · 오늘 할 일" loading="lazy"><figcaption>성장 수첩 · 오늘 할 일</figcaption></figure>
 <p><b>Shift+F 메뉴 → 성장 수첩</b>이나 <code>/수첩</code>으로 엽니다. 리소스팩 화면은 칸 모양이 없는 한 장짜리 판이고, 맨 위 <b>큰 글씨 탭 3개</b>(할 일 · 기록 · 안내)로 오갑니다. 도감은 2026-12-08 부터 <b>생활 도감</b>으로 옮겼습니다. 매일 증강이 초기화돼도 여기 기록은 계속 남습니다.</p>
 <ul>
 <li><b>할 일</b>: 맨 위 큰 카드에 <b>지금 길라잡이 단계</b>(번호 · 할 일 · 진행 막대 · 보상, 하는 법은 마우스를 올리면), 그 아래 <b>오늘 임무 3장</b>과 <b>주간 임무 3장</b>(진행 막대, 다 채우면 금빛 <b>받기!</b> 카드 → 누르면 보상, 받은 임무는 "완료"), 맨 아래 <b>출석 7일</b>. 판 오른쪽 <b>모두 하면</b> 카드에 받은 임무 수(점 3개)와 보너스, 맨 아래 연속 출석 일수.</li>
@@ -670,7 +750,8 @@ td.m{color:var(--muted);font-size:13px}
 <li><b>안내</b>: 서버 콘텐츠 14가지 카드 + 현황판 켜고 끄기. 카드를 누르면 아래 판에 설명과 어디서 하는지, <b>바로 가기</b> 버튼(갈 곳이 있는 것만). 오른쪽에는 <b>처음이면</b> 순서 다섯 단계, 맨 아래 자주 쓰는 명령어.</li>
 </ul>
 <p><b>오른쪽 현황판</b>: 화면 오른쪽(사이드바)에 작게 떠 있습니다. 맨 위에 <b>보유 코인</b>, 그 아래 길라잡이 단계와 진행 막대, 오늘 임무 3개(진행 중 · / 받을 수 있음 ★ / 받음 ✔), 주간 임무 요약(받을 수 있는 수 ★), 출석·도감 수를 보여 줍니다. 배경은 옅게, 구역 머리 줄에만 색 띠와 아이콘이 붙습니다. 수첩 안내 탭의 <b>현황판</b> 버튼이나 <code>/수첩 표시</code>로 끌 수 있지만, <b>접속할 때마다 다시 켜집니다</b>.</p>
-<h3>길라잡이 (20단계 · 모든 콘텐츠 한 번씩)</h3>
+<h3 id="s-15-1"><span class="num"><a href="#toc">15.1.</a></span>길라잡이 (20단계 · 모든 콘텐츠 한 번씩)</h3>
+<figure class="fig s"><img src="img/gui_book_guide.webp" alt="길라잡이 탭" loading="lazy"><figcaption>길라잡이 탭</figcaption></figure>
 <p>단계마다 <b>네더라이트 주괴 1개</b> + 코인 (2026-12-08 다시 짬). 서버의 콘텐츠를 순서대로 한 번씩 해 보게 됩니다.</p>
 <table>
 <tr><th>단계</th><th>목표</th><th>보상 (주괴 1개와 함께)</th></tr>
@@ -696,13 +777,13 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>20</td><td>보스 처치</td><td>코인 5,000 · 리롤권 2 · 칭호 [개척자]</td></tr>
 </table>
 <p>단계를 채우면 바로 보상이 들어오고 다음 목표가 <b>하는 방법</b>과 함께 채팅에 뜹니다. 이미 해 둔 단계(예: 낚시를 먼저 함)는 차례가 오면 바로 넘어가며 보상을 받습니다. 예전 9단계를 하던 사람은 4단계(가방)부터 이어 가고, 졸업한 사람은 그대로 졸업입니다.</p>
-<h3>일일 · 주간 임무</h3>
+<h3 id="s-15-2"><span class="num"><a href="#toc">15.2.</a></span>일일 · 주간 임무</h3>
 <p><b>오늘의 첫 증강</b>: 처음 들어왔을 때와 매일 첫 접속(가진 증강이 없을 때)에는 10분 정각을 기다리지 않고 바로 증강 선택이 열립니다. 길라잡이를 졸업하면 오른쪽 현황판에 <b>다음 목표 보스</b>와 내 장비 점수가 보입니다.</p>
 <p>매일 00:00 에 <b>일일 임무 3개</b>, 매주 월요일 00:00 에 <b>주간 임무 3개</b>가 사람마다 다르게 뽑힙니다. 다 채운 임무를 수첩에서 <b>눌러야</b> 보상을 받습니다. 수첩 임무 탭에서는 왼쪽 쪽에 오늘 임무, 오른쪽 쪽에 주간 임무가 <b>짧은 이름과 "진행 / 목표"</b> 두 줄로만 보이고(자세한 목표·보상은 마우스를 올리면), 다 채운 임무는 노란 "받기!", 받은 임무는 "완료"가 뜹니다. 양옆 안내판에 출석 보상과 3개 다 하면 받는 보너스가 나옵니다. 아래 금빛 줄은 출석 1~7일째(숫자 아이콘, 7일째는 보라, 출석한 날은 초록 체크)입니다. 3개를 모두 받으면 보너스: 일일 = 코인 2,000 · 리롤 포인트 1, 주간 = 코인 5,000 · 리롤권 1 · 보호 주문서 1.</p>
 <p>일일 임무는 <b>세 개 합쳐 10분 안팎</b>(2026-12-08): 몬스터 25마리, 강화 3번, 증강 2개(첫 접속에 바로 하나 + 10분 뒤 하나), 생활 경험치 200, 낚시 120 · 채광 120 · 농사 80 · 벌목 60 경험치, 상점 2번 (코인 500~1,000). 정예는 주간 임무에만. 주간 임무 예: 보스 2번, 정예 15마리, 강화 성공 15번, 생활 경험치 30,000, 몬스터 400마리, 증강 25개 (코인 5,000~8,000).</p>
-<h3>연속 출석</h3>
+<h3 id="s-15-3"><span class="num"><a href="#toc">15.3.</a></span>연속 출석</h3>
 <p>하루 한 번 <b>접속하면 출석 보상이 자동으로</b> 들어옵니다 (접속 중 자정이 지나도 자동). 1일 300 → 2일 500 → 3일 800 → 4일 500 + 리롤 포인트 1 → 5일 1,200 → 6일 1,500 → <b>7일 2,000 + 리롤권</b>. 하루라도 빠지면 1일째부터, 7일이 지나면 1일째 보상부터 다시 돕니다.</p>
-<h3>증강 도감</h3>
+<h3 id="s-15-4"><span class="num"><a href="#toc">15.4.</a></span>증강 도감</h3>
 <p>증강을 <b>처음</b> 얻을 때마다 도감에 등록됩니다 (매일 초기화돼도 남음). 못 얻은 증강은 등급색 <b>물음표</b> 칸으로 보입니다. 도감은 여러 쪽이라 <b>머리 줄 양 끝의 ◀ ▶ 단추</b>로 넘깁니다.</p>
 <table>
 <tr><th>등록 수</th><th>보상</th></tr>
@@ -713,9 +794,11 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>전부</td><td>코인 50,000 · 리롤권 3 · 칭호 [증강 대백과]</td></tr>
 <tr><td>한 등급 전부</td><td>칭호 [은빛 수집가] · [황금 수집가] · [무지개 수집가]</td></tr>
 </table>
-<h3>업적 (26개)</h3>
+<h3 id="s-15-5"><span class="num"><a href="#toc">15.5.</a></span>업적 (26개)</h3>
 <p>증강 고르기 100·1,000번, 프리즘 1·30번, 몬스터 1,000·10,000마리, 정예 10·100·500마리, 강화 +10·+30·+50·+80, 강화 파괴 1·20번, 보스 첫 처치·6종·12종·50번, 생활 레벨 합계 100·300, 한 분야 100레벨, 코인 10만·100만 보유, 연속 출석 7·30일. 달성 즉시 보상이 들어오고, 칭호가 붙은 업적은 서버 전체에 알립니다. 업적 탭 아래 판에서 최고 강화 단계·보스 처치 수 같은 <b>내 기록</b>도 볼 수 있습니다.</p>
-<h3>칭호</h3>
+<h3 id="s-15-6"><span class="num"><a href="#toc">15.6.</a></span>칭호</h3>
+<figure class="fig s"><img src="img/gui_title.webp" alt="칭호 고르기" loading="lazy"><figcaption>칭호 고르기</figcaption></figure>
+<figure class="fig xs"><img src="img/sidebar.webp" alt="오른쪽 사이드바 (성장 수첩 요약)" loading="lazy"><figcaption>오른쪽 사이드바 (성장 수첩 요약)</figcaption></figure>
 <p>칭호 탭(또는 <code>/칭호</code>)에서 가진 칭호를 눌러 <b>장착</b>, 한 번 더 누르면 <b>해제</b>합니다 (<code>/칭호 해제</code>도 가능). 장착한 칭호는 <b>채팅 · 머리 위 이름 · 탭 목록</b>에 보입니다. 내 칭호는 <b>내 머리 위</b>에도 떠서 3인칭(F5)으로 볼 수 있습니다(나에게만 보이는 표시, 다른 사람은 이름표 앞 칭호로 봄). 칭호를 얻어도 저절로 달리지 않으니, 원하는 칭호를 직접 장착하세요. 장착 중인 칭호는 아이콘은 그대로이고 <b>금색 테두리와 왕관</b>으로 표시됩니다. 아직 없는 칭호·업적·길라잡이 단계는 물음표 칸으로 보입니다.</p>
 <table>
 <tr><th>등급</th><th>칭호 (얻는 법)</th></tr>
@@ -725,7 +808,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>전설</td><td>[증강 대백과] 도감 전부 · [무지개 수집가] · [전설의 대장장이] +80 · [전설의 원정대] 보스 12종 · [장인] 한 분야 100레벨 · 주간 1위 칭호(그 주 동안)</td></tr>
 </table>
 
-<h2 id="elite">정예 몬스터·체력바</h2>
+<h2 id="elite"><span class="num"><a href="#toc">16.</a></span>정예 몬스터·체력바</h2>
+<figure class="fig"><img src="img/gui_book_elite.webp" alt="생활 도감 · 정예 몬스터 탭" loading="lazy"><figcaption>생활 도감 · 정예 몬스터 탭</figcaption></figure>
 <p>야생(스폰 월드 밖)에서 자연스럽게 생긴 적대 몹이 <b>약 3%</b> 확률로 <b>정예</b>가 됩니다. 머리 위에 <b>[정예] 좀비</b>처럼 이름이 뜨고, 그 아래 <b>체력바</b>가 늘 보입니다. 몸집이 조금 크고 푸른 불꽃이 피어오릅니다.</p>
 <table>
 <tr><th>항목</th><th>정예</th></tr>
@@ -739,17 +823,18 @@ td.m{color:var(--muted);font-size:13px}
 <p><b>체력바</b>: 일반 몹도 플레이어에게 맞으면 5초 동안 머리 위에 체력바(남은 체력 / 최대 체력)가 뜹니다. 정예는 늘 보입니다.</p>
 <p>스포너·알·명령어로 생긴 몹은 정예가 되지 않습니다. 수치는 <code>config.yml</code> 의 <code>elite</code> 항목에서 바꿀 수 있습니다.</p>
 
-<h2 id="pouch">차원 주머니·압축</h2>
-<h3>차원 주머니</h3>
+<h2 id="pouch"><span class="num"><a href="#toc">17.</a></span>차원 주머니·압축</h2>
+<h3 id="s-17-1"><span class="num"><a href="#toc">17.1.</a></span>차원 주머니</h3>
 <p><span class="t-prism">차원 주머니</span> 증강이 있으면 캔 광물(석탄·원석·주괴·다이아몬드·에메랄드·청금석·레드스톤·석영·자수정 조각 등)이 바닥에 떨어지지 않고 가상 창고로 들어갑니다. <code>/차원주머니</code>로 엽니다.</p>
 <ul>
 <li>내용물은 일일 초기화 후에도 <b>영구 보존</b>됩니다.</li>
 <li>꺼내기는 증강이 없어도 됩니다. 넣기는 증강이 있을 때만 됩니다.</li>
 </ul>
-<h3>압축</h3>
+<h3 id="s-17-2"><span class="num"><a href="#toc">17.2.</a></span>압축</h3>
 <p><span class="t-gold">가방 정리의 달인</span> 증강이 있으면 <code>/압축</code>으로 조약돌·흙·조약 심층암·심층암 64개를 압축 블록 1개로 만듭니다. 압축 블록은 설치하거나 조합에 쓸 수 없고, <code>/압축해제</code>(증강 없이도 가능)로만 되돌립니다.</p>
 
-<h2 id="bag">가방·어망·쓰레기통</h2>
+<h2 id="bag"><span class="num"><a href="#toc">18.</a></span>가방·어망·쓰레기통</h2>
+<figure class="fig"><img src="img/gui_bag.webp" alt="어망 (쪽을 사서 늘린다)" loading="lazy"><figcaption>어망 (쪽을 사서 늘린다)</figcaption></figure>
 <table>
 <tr><th>이름</th><th>여는 법</th><th>설명</th></tr>
 <tr><td>가방</td><td><code>/가방</code> · 메뉴</td><td>어디서나 여는 내 상자. <b>쪽마다 45칸</b>, 처음 1쪽. 아래 줄 그림 버튼으로 ◀ ▶ 쪽 넘김, <b>가방 추가</b>로 쪽을 삽니다(2쪽 30,000 · 3쪽 60,000 · 4쪽 100,000 · 5쪽 150,000 · 6쪽 200,000 코인, 어망과 같은 값). 예전 27칸 가방은 1쪽, 54칸은 2쪽이 됩니다. 넣고 빼는 건 보통 상자와 같고, 닫거나 쪽을 넘길 때 저장됩니다(2026-12-08, <code>/가방 확장</code> 명령은 없앰).</td></tr>
@@ -760,7 +845,7 @@ td.m{color:var(--muted);font-size:13px}
 <p><b>처음 접속 순서</b>: 리소스팩이 적용된 뒤 환영 제목과 함께 핵심 안내 세 가지(증강 · Shift+F 메뉴 · 길라잡이)가 한 묶음으로 나오고, 시작 선물이 들어온 다음 몇 초 뒤 첫 증강 선택이 열립니다. 메뉴를 처음 열 때까지는 30초마다 화면 아래에 Shift+F 안내가 뜹니다.</p>
 <p>가방 · 어망 · 쓰레기통 · 차원 주머니 · 후원 보상 · 보물 상자 창도 메뉴·수첩과 같은 그림 화면입니다. 리소스팩은 접속할 때 꼭 받아야 하므로(필수) 모두 같은 화면을 봅니다.</p>
 
-<h2 id="town">마을 월드</h2>
+<h2 id="town"><span class="num"><a href="#toc">19.</a></span>마을 월드</h2>
 <p>야생과 따로 된 <b>거주 월드</b>입니다. 메뉴의 <b>마을로</b>나 <code>/마을</code>로 갑니다(마을에 들어가 있고 마을 집을 정했으면 그 자리로).</p>
 <ul>
 <li><b>몹이 저절로 생기지 않습니다</b>(알·스포너는 됨). 플레이어끼리 때릴 수 없고, 폭발·불 번짐으로 블록이 망가지지 않습니다. 네더 포탈을 만들 수 없습니다.</li>
@@ -771,7 +856,10 @@ td.m{color:var(--muted);font-size:13px}
 <li>같은 서버 안의 다른 월드라 소지품·코인·증강은 그대로 따라갑니다. <code>/홈 설정</code>도 마을에서 쓸 수 있습니다.</li>
 </ul>
 
-<h2 id="market">거래소·이동 요청</h2>
+<h2 id="market"><span class="num"><a href="#toc">20.</a></span>거래소·이동 요청</h2>
+<div class="pair"><figure class="wide"><img src="img/gui_market.webp" alt="거래소" loading="lazy"><figcaption>거래소</figcaption></figure>
+<figure class="wide"><img src="img/gui_mymarket.webp" alt="내 판매 물건" loading="lazy"><figcaption>내 판매 물건</figcaption></figure>
+</div>
 <p class="note">2026-12-08 거래소 화면: 아래 줄 그림 버튼 — ◀ · <b>내 물건</b> · 가운데 판에 쪽(1 / 3) · <b>정렬</b>(새 물건 순 ↔ 싼 순) · ▶. 내 물건 화면은 <b>거래소로</b> 버튼과 "올린 물건 n / 최대" 판.</p>
 <p><b>거래소</b>(<code>/거래소</code>)에서 다른 사람이 올린 물건을 코인으로 삽니다. 물건을 <b>두 번</b> 누르면 구매됩니다(잘못 눌러 사는 일 방지). 팔 때는 물건을 손에 들고 <code>/거래소 등록 &lt;가격&gt;</code> — 한 묶음이 통째로 올라갑니다.</p>
 <table>
@@ -784,7 +872,8 @@ td.m{color:var(--muted);font-size:13px}
 </table>
 <p><b>이동 요청</b>: <code>/이동요청 &lt;이름&gt;</code> → 상대 채팅에 [수락] [거절] 버튼. 수락하면 3초 뒤(움직이면 취소) 상대 옆으로 갑니다. 요청은 60초, 다시 보내기는 30초 뒤. 보스 투기장 안팎으로는 못 갑니다.</p>
 
-<h2 id="lifeplus">생활 커스텀·의뢰</h2>
+<h2 id="lifeplus"><span class="num"><a href="#toc">21.</a></span>생활 커스텀·의뢰</h2>
+<figure class="fig"><img src="img/gui_board.webp" alt="의뢰 게시판 · 납품 3개 + 현상수배 3개" loading="lazy"><figcaption>의뢰 게시판 · 납품 3개 + 현상수배 3개</figcaption></figure>
 <p class="note">2026-12-08 의뢰 게시판 화면: 위 초록 띠 <b>납품</b>(작물 3칸, 모아서 누르기), 아래 붉은 띠 <b>현상수배</b>(몬스터 3칸, 잡으면 저절로), 가운데 아래 <b>?</b> 칸에 안내.</p>
 <p>낚시처럼 다른 생활에도 손맛을 더했습니다. 모두 <b>캐는 순간에만</b> 계산해서 렉이 없고, 직접 놓은 블록에서는 나오지 않습니다. 새 물건은 상점 창에서 아래 소지품의 그 물건을 누르면 바로 팔립니다(정해진 상점에서만).</p>
 <table>
@@ -795,12 +884,14 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>사냥</td><td>좀비·스켈레톤·거미·크리퍼·엔더맨에서 <b>전리품</b>(썩은 심장·뼈 왕관 조각·거미 독샘·화약 심지·엔더의 눈물)</td><td>전리품 상점</td></tr>
 </table>
 <p>보석 등급: 커먼(석영·자수정·청금석·홍옥수) · 언커먼(페리도트·토파즈·아쿠아마린·오팔) · 레어(가넷·에메랄드·사파이어·루비) · 에픽(다이아몬드·블랙 오팔·별빛석) · <b>레전더리</b>(태양석·용의 눈, 깊은 원석 0.45%) · <b>미스틱</b>(공허의 심장, 깊은 원석 0.05%). 에픽 이상은 감정하면 서버 전체에 알림(2026-12-08 등급 이름 바꿈·2등급 추가). 값 = 기준가 × 캐럿<sup>1.3</sup>.</p>
+<figure class="fig s"><img src="img/gui_book_gem.webp" alt="생활 도감 · 보석 탭" loading="lazy"><figcaption>생활 도감 · 보석 탭</figcaption></figure>
+<div class="gal"><div class="card" data-g="0"><img src="img/gem_quartz.png" alt="석영" loading="lazy"><b>석영</b><small><span class="gr gr0">커먼</span> · 60 코인</small></div><div class="card" data-g="0"><img src="img/gem_amethyst.png" alt="자수정" loading="lazy"><b>자수정</b><small><span class="gr gr0">커먼</span> · 80 코인</small></div><div class="card" data-g="0"><img src="img/gem_lapis.png" alt="청금석" loading="lazy"><b>청금석</b><small><span class="gr gr0">커먼</span> · 70 코인</small></div><div class="card" data-g="0"><img src="img/gem_carnelian.png" alt="홍옥수" loading="lazy"><b>홍옥수</b><small><span class="gr gr0">커먼</span> · 90 코인</small></div><div class="card" data-g="1"><img src="img/gem_peridot.png" alt="페리도트" loading="lazy"><b>페리도트</b><small><span class="gr gr1">언커먼</span> · 200 코인</small></div><div class="card" data-g="1"><img src="img/gem_topaz.png" alt="토파즈" loading="lazy"><b>토파즈</b><small><span class="gr gr1">언커먼</span> · 220 코인</small></div><div class="card" data-g="1"><img src="img/gem_aquamarine.png" alt="아쿠아마린" loading="lazy"><b>아쿠아마린</b><small><span class="gr gr1">언커먼</span> · 240 코인</small></div><div class="card" data-g="1"><img src="img/gem_opal.png" alt="오팔" loading="lazy"><b>오팔</b><small><span class="gr gr1">언커먼</span> · 260 코인</small></div><div class="card" data-g="2"><img src="img/gem_garnet.png" alt="가넷" loading="lazy"><b>가넷</b><small><span class="gr gr2">레어</span> · 600 코인</small></div><div class="card" data-g="2"><img src="img/gem_emerald.png" alt="에메랄드" loading="lazy"><b>에메랄드</b><small><span class="gr gr2">레어</span> · 700 코인</small></div><div class="card" data-g="2"><img src="img/gem_sapphire.png" alt="사파이어" loading="lazy"><b>사파이어</b><small><span class="gr gr2">레어</span> · 800 코인</small></div><div class="card" data-g="2"><img src="img/gem_ruby.png" alt="루비" loading="lazy"><b>루비</b><small><span class="gr gr2">레어</span> · 850 코인</small></div><div class="card" data-g="3"><img src="img/gem_diamond.png" alt="다이아몬드" loading="lazy"><b>다이아몬드</b><small><span class="gr gr3">에픽</span> · 2,500 코인</small></div><div class="card" data-g="3"><img src="img/gem_blackopal.png" alt="블랙 오팔" loading="lazy"><b>블랙 오팔</b><small><span class="gr gr3">에픽</span> · 2,200 코인</small></div><div class="card" data-g="3"><img src="img/gem_starlight.png" alt="별빛석" loading="lazy"><b>별빛석</b><small><span class="gr gr3">에픽</span> · 4,000 코인</small></div><div class="card" data-g="4"><img src="img/gem_sunstone.png" alt="태양석" loading="lazy"><b>태양석</b><small><span class="gr gr4">레전더리</span> · 15,000 코인</small></div><div class="card" data-g="4"><img src="img/gem_dragoneye.png" alt="용의 눈" loading="lazy"><b>용의 눈</b><small><span class="gr gr4">레전더리</span> · 20,000 코인</small></div><div class="card" data-g="5"><img src="img/gem_voidheart.png" alt="공허의 심장" loading="lazy"><b>공허의 심장</b><small><span class="gr gr5">미스틱</span> · 80,000 코인</small></div></div>
 <p><b>의뢰 게시판</b>(<code>/의뢰</code>): 매일 0시에 모두에게 같은 의뢰 6개. 윗줄 <b>납품</b> 3개(작물 n개, 하나는 ★★ 이상) — 모아서 누르면 코인. 아랫줄 <b>현상수배</b> 3개(몹 n마리) — 다 잡으면 저절로 코인.</p>
 <p class="note">2026-12-08 몬스터 탭은 <b>일반 / 정예</b>로 나뉩니다. 정예 탭은 야생 [정예] 몬스터를 종류마다 따로 세고 1·10·100마리에 1,000·10,000·50,000 코인(<code>/생활도감 정예</code>). 정예를 잡으면 정예 쪽에만 셉니다.</p>
 <p class="note">2026-12-08 생활 도감 몬스터 탭: 몬스터 이름이 한글로 나오고(예전엔 영문 코드가 보이던 것), 받은 단계 보상 끝에 "받음". 도감 탭들의 오른쪽 판 글씨를 키웠습니다.</p>
 <p><b>생활 도감</b>(<code>/생활도감</code>): 증강·물고기·쓰레기 도감과 함께, 보석 15종의 최고 캐럿, 몬스터 20종 처치 수. 몬스터는 종류마다 10마리 300 · 100마리 3,000 · 1,000마리 15,000코인.</p>
 
-<h3>생활 커스텀 증강 (12종, 2026-12-07)</h3>
+<h3 id="s-21-1"><span class="num"><a href="#toc">21.1.</a></span>생활 커스텀 증강 (12종, 2026-12-07)</h3>
 <table>
 <tr><th>등급</th><th>이름</th><th>효과</th></tr>
 <tr><td>실버</td><td>원석 사냥꾼</td><td>미감정 원석 확률 1.5배</td></tr>
@@ -817,8 +908,8 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td>프리즘</td><td>전설의 현상금</td><td>현상수배 보상 3배 + 몬스터 도감 보상 2배</td></tr>
 </table>
 
-<h2 id="commands">명령어</h2>
-<h3>모든 플레이어</h3>
+<h2 id="commands"><span class="num"><a href="#toc">22.</a></span>명령어</h2>
+<h3 id="s-22-1"><span class="num"><a href="#toc">22.1.</a></span>모든 플레이어</h3>
 <table>
 <tr><th>명령어</th><th>설명</th></tr>
 <tr><td><code>/증강</code></td><td>선택 기회가 있으면 선택 창, 없으면 다음 선택까지 남은 시간과 보유 목록</td></tr>
@@ -845,7 +936,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>/차원주머니</code></td><td>차원 주머니 창</td></tr>
 <tr><td><code>/압축</code>, <code>/압축해제</code></td><td>압축 블록 만들기 / 풀기</td></tr>
 </table>
-<h3>운영자 (권한 <code>augment.admin</code>)</h3>
+<h3 id="s-22-2"><span class="num"><a href="#toc">22.2.</a></span>운영자 (권한 <code>augment.admin</code>)</h3>
 <table>
 <tr><th>명령어</th><th>설명</th></tr>
 <tr><td><code>/증강관리 정보 [플레이어]</code></td><td>보유 증강·리롤권·포인트·기준일</td></tr>
@@ -866,7 +957,7 @@ td.m{color:var(--muted);font-size:13px}
 <tr><td><code>/후원지급 &lt;플레이어&gt; &lt;실버|골드|프리즘&gt;</code></td><td>30일 후원자 등록</td></tr>
 </table>
 
-<h2 id="papi">PlaceholderAPI</h2>
+<h2 id="papi"><span class="num"><a href="#toc">23.</a></span>PlaceholderAPI</h2>
 <p>스코어보드·탭·채팅 플러그인에서 <code>%augment_...%</code>로 씁니다. 분야 키: <code>farming</code> <code>fishing</code> <code>woodcutting</code> <code>mining</code> <code>hunting</code>.</p>
 <table>
 <tr><th>변수</th><th>값</th></tr>
@@ -880,7 +971,7 @@ td.m{color:var(--muted);font-size:13px}
 </table>
 <p>LuckPerms가 있으면 칭호를 권한 노드로도 줍니다: <code>augment.title.&lt;분야&gt;</code>(정산 때 교체), <code>augment.supporter.&lt;등급&gt;</code>(만료 시각 포함). 접두사 플러그인에서 이 노드로 칭호를 붙일 수 있습니다.</p>
 
-</main>
+<!--/PAGE-->
 </div>
 <script>
 const AUG = [{"k": "silver_swift_step", "t": "silver", "c": "combat", "n": "날렵한 발걸음", "d": "이동 속도 +15%"}, {"k": "silver_light_body", "t": "silver", "c": "combat", "n": "가벼운 몸놀림", "d": "점프 높이 +0.5칸, 낙하 피해 -30%"}, {"k": "silver_tough_skin", "t": "silver", "c": "combat", "n": "단단한 피부", "d": "최대 체력 +2칸(♥x2)"}, {"k": "silver_first_aid", "t": "silver", "c": "combat", "n": "응급 처치", "d": "몬스터 처치 시 체력 1칸(♥) 즉시 회복"}, {"k": "silver_sharp_blade", "t": "silver", "c": "combat", "n": "날카로운 칼날", "d": "근접 공격력 +15%"}, {"k": "silver_hawk_eye", "t": "silver", "c": "combat", "n": "매의 눈", "d": "활/석궁 투사체 속도 및 피해량 +15%"}, {"k": "silver_shield_mastery", "t": "silver", "c": "combat", "n": "방패 숙련", "d": "방패 방어 시 내구도 소모 없음"}, {"k": "silver_fire_training", "t": "silver", "c": "combat", "n": "화염 저항 훈련", "d": "화염 및 용암 피해 -40%"}, {"k": "silver_poison_immunity", "t": "silver", "c": "combat", "n": "독 면역 체질", "d": "독 및 허기 상태이상 지속시간 -50%"}, {"k": "silver_water_breathing", "t": "silver", "c": "combat", "n": "수중 호흡 훈련", "d": "물속 산소 소모 속도 -50%"}, {"k": "silver_nocturnal", "t": "silver", "c": "combat", "n": "야행성", "d": "밤 시간대(13000~23000틱) 이동 속도 +20%"}, {"k": "silver_thorn_armor", "t": "silver", "c": "combat", "n": "가시 갑옷", "d": "근접 피격 시 공격자에게 피해량의 20% 반사"}, {"k": "silver_battle_momentum", "t": "silver", "c": "combat", "n": "전투의 기세", "d": "몬스터 처치 후 5초간 이동 속도 +20%"}, {"k": "silver_undead_slayer", "t": "silver", "c": "combat", "n": "언데드 학살자", "d": "좀비, 스켈레톤 등 언데드 계열 추가 피해 +25%"}, {"k": "silver_arthropod_slayer", "t": "silver", "c": "combat", "n": "절지동물 학살자", "d": "거미, 좀벌레 등 절지동물 계열 추가 피해 +25%"}, {"k": "silver_mole_vision", "t": "silver", "c": "mining", "n": "두더지의 시야", "d": "상시 야간 투시 효과 부여"}, {"k": "silver_skilled_pickaxe", "t": "silver", "c": "mining", "n": "숙련된 곡괭이질", "d": "전체 채광 속도 +20%"}, {"k": "silver_coal_appraiser", "t": "silver", "c": "mining", "n": "석탄 감정사", "d": "석탄 광석 채굴 시 30% 확률로 1개 추가 드롭"}, {"k": "silver_copper_collector", "t": "silver", "c": "mining", "n": "구리 수집가", "d": "구리 광석 채굴 시 드롭량 +50%"}, {"k": "silver_cobble_compressor", "t": "silver", "c": "mining", "n": "조약돌 압축기", "d": "돌/심층암 채굴 시 10% 확률로 경험치 구슬 추가 드롭"}, {"k": "silver_long_arm", "t": "silver", "c": "mining", "n": "긴 팔", "d": "블록 설치 및 파괴 사거리 +1.5칸"}, {"k": "silver_scaffold_expert", "t": "silver", "c": "mining", "n": "발판 전문가", "d": "비계(Scaffolding) 설치 및 이동 속도 +30%"}, {"k": "silver_durability_saver", "t": "silver", "c": "mining", "n": "내구도 보존(도구)", "d": "곡괭이, 삽, 도끼 사용 시 20% 확률로 내구도 미소모"}, {"k": "silver_civil_engineer", "t": "silver", "c": "mining", "n": "토목 기사", "d": "흙, 모래, 자갈 굴착 속도 +40%"}, {"k": "silver_deep_explorer", "t": "silver", "c": "mining", "n": "지하 탐험가", "d": "Y좌표 30 이하에서 방어력 +10%"}, {"k": "silver_lava_caution", "t": "silver", "c": "mining", "n": "용암 경계심", "d": "용암 블록 3칸 이내 접근 시 화염 저항(5초) 자동 부여"}, {"k": "silver_lapis_lover", "t": "silver", "c": "mining", "n": "청금석 애호가", "d": "청금석 채굴 시 경험치 획득량 1.5배"}, {"k": "silver_redstone_engineer", "t": "silver", "c": "mining", "n": "레드스톤 공학자", "d": "레드스톤 광석 채굴 시 25% 확률로 레드스톤 블록 1개 드롭"}, {"k": "silver_light_guide", "t": "silver", "c": "mining", "n": "빛의 인도자", "d": "횃불 설치 시 15% 확률로 횃불이 소모되지 않음"}, {"k": "silver_ladder_acrobat", "t": "silver", "c": "mining", "n": "사다리 곡예사", "d": "사다리 및 덩굴 오르내리는 속도 2배"}, {"k": "silver_diligent_farmer", "t": "silver", "c": "life", "n": "부지런한 농부", "d": "다 자란 작물 수확 시 인벤토리 내 씨앗 자동 재파종"}, {"k": "silver_light_eater", "t": "silver", "c": "life", "n": "소식가", "d": "배고픔 소모 속도 -30%"}, {"k": "silver_novice_angler", "t": "silver", "c": "life", "n": "초보 낚시꾼", "d": "낚시 입질 대기 시간 -20%"}, {"k": "silver_shearing_master", "t": "silver", "c": "life", "n": "양털 깎기 달인", "d": "양털 채집 시 항상 최대치(3개) 드롭"}, {"k": "silver_beekeeper", "t": "silver", "c": "life", "n": "양봉가", "d": "벌집 채취 시 벌이 적대적으로 변하지 않음"}, {"k": "silver_novice_lumberjack", "t": "silver", "c": "life", "n": "초보 벌목꾼", "d": "원목 채굴 속도 +25%"}, {"k": "silver_compost_expert", "t": "silver", "c": "life", "n": "퇴비 전문가", "d": "작물 수확 시 10% 확률로 뼛가루 1개 추가 드롭"}, {"k": "silver_lucky_hook", "t": "silver", "c": "life", "n": "행운의 낚싯바늘", "d": "낚시로 쓰레기(가죽 장화 등)가 낚일 확률 -50%"}, {"k": "silver_steady_hands", "t": "silver", "c": "life", "n": "침착한 손놀림", "d": "낚시에서 꽝(쓰레기)이 걸려도 50% 확률로 콤보 유지"}, {"k": "silver_patient_angler", "t": "silver", "c": "life", "n": "느긋한 낚시꾼", "d": "낚시 콤보가 이어지는 시간 45초 → 90초"}, {"k": "silver_big_bait", "t": "silver", "c": "life", "n": "큼직한 미끼", "d": "낚은 물고기가 더 크고 무겁게 나옴 (월척 확률 상승)"}, {"k": "silver_xp_absorb", "t": "silver", "c": "life", "n": "경험치 흡수", "d": "모든 경로의 경험치 획득량 +20%"}, {"k": "silver_breeder", "t": "silver", "c": "life", "n": "가축 사육사", "d": "동물 교배 시 25% 확률로 쌍둥이 출산"}, {"k": "silver_sweet_harvest", "t": "silver", "c": "life", "n": "달콤한 수확", "d": "사탕수수, 대나무 수확 시 20% 확률로 1개 추가 드롭"}, {"k": "silver_mushroom_picker", "t": "silver", "c": "life", "n": "버섯 채집가", "d": "버섯 채굴 시 30% 확률로 2배 드롭"}, {"k": "silver_anvil_artisan", "t": "silver", "c": "life", "n": "모루 장인", "d": "모루 수리 및 합성 시 소모되는 경험치 레벨 -20%"}, {"k": "silver_brewing_apprentice", "t": "silver", "c": "life", "n": "양조 견습생", "d": "포션 지속시간 +20%"}, {"k": "silver_merchant_eye", "t": "silver", "c": "life", "n": "상인의 눈썰미", "d": "서버 상점 아이템 판매가 +5%"}, {"k": "silver_thrifty_shopper", "t": "silver", "c": "life", "n": "알뜰한 쇼핑", "d": "서버 상점 아이템 구매가 -5%"}, {"k": "silver_magnet_touch", "t": "silver", "c": "life", "n": "자석 손길", "d": "아이템 루팅 반경 +2칸"}, {"k": "silver_swimmer", "t": "silver", "c": "life", "n": "수영 선수", "d": "물속 이동 속도 +30%"}, {"k": "silver_sapling_collector", "t": "silver", "c": "life", "n": "묘목 수거함", "d": "나뭇잎 파괴 시 묘목 및 사과 드롭률 2배"}, {"k": "silver_small_luck", "t": "silver", "c": "life", "n": "작은 행운", "d": "몬스터 전리품 드롭량 +20%"}, {"k": "gold_gale", "t": "gold", "c": "combat", "n": "질풍노도", "d": "이동 속도 +35%, 달리기 시 배고픔 미소모"}, {"k": "gold_double_jump", "t": "gold", "c": "combat", "n": "이단 점프", "d": "공중에서 점프 키 재입력 시 추가 도약, 착지 낙하 피해 없음 (쿨타임 2초)"}, {"k": "gold_steel_heart", "t": "gold", "c": "combat", "n": "강철 심장", "d": "최대 체력 +5칸(♥x5)"}, {"k": "gold_giant_strike", "t": "gold", "c": "combat", "n": "거인의 일격", "d": "근접 공격력 +35%, 넉백 거리 2배"}, {"k": "gold_vampire_thirst", "t": "gold", "c": "combat", "n": "흡혈귀의 갈증", "d": "몬스터 처치 시 체력 2.5칸 회복 및 포만감 2칸 회복"}, {"k": "gold_multishot", "t": "gold", "c": "combat", "n": "연속 사격", "d": "활/석궁 발사 시 25% 확률로 화살 미소모 및 추가 화살 1발 동시 발사"}, {"k": "gold_sweeping", "t": "gold", "c": "combat", "n": "광역 베기", "d": "검 공격 시 주변 3칸 이내 모든 적에게 50% 광역 피해"}, {"k": "gold_heavy_armor", "t": "gold", "c": "combat", "n": "중장갑", "d": "받는 모든 피해 -20%"}, {"k": "gold_flame_blade", "t": "gold", "c": "combat", "n": "화염의 검", "d": "모든 근접 공격에 발화(4초) 효과 자동 부여"}, {"k": "gold_frost_arrow", "t": "gold", "c": "combat", "n": "빙결의 화살", "d": "원거리 피격 대상에게 3초간 구속 III(이동 불가 수준) 부여"}, {"k": "gold_last_stand", "t": "gold", "c": "combat", "n": "배수의 진", "d": "체력이 50% 이하일 때 공격력 +45%"}, {"k": "gold_boss_slayer", "t": "gold", "c": "combat", "n": "보스 슬레이어", "d": "위더, 엔더 드래곤, 워든 및 엘리트 몬스터에게 피해량 +40%"}, {"k": "gold_combat_regen", "t": "gold", "c": "combat", "n": "전투 재생", "d": "전투 중에도 3초마다 체력 0.5칸씩 지속 재생"}, {"k": "gold_creeper_dampener", "t": "gold", "c": "combat", "n": "크리퍼 억제기", "d": "반경 10칸 이내 크리퍼 폭발 반경 및 피해량 -60%"}, {"k": "gold_evasion", "t": "gold", "c": "combat", "n": "회피 기동", "d": "피격 시 15% 확률로 피해를 완전히 무효화"}, {"k": "gold_auto_smelt", "t": "gold", "c": "mining", "n": "자동 제련의 손길", "d": "철, 금, 구리 원석 채굴 시 즉시 주괴로 제련되어 드롭"}, {"k": "gold_vein_shatter", "t": "gold", "c": "mining", "n": "광맥 파쇄", "d": "광물 블록 채굴 시 20% 확률로 인접한 동일 광물 블록 연쇄 파괴"}, {"k": "gold_haste_blessing", "t": "gold", "c": "mining", "n": "성급함의 축복", "d": "상시 성급함 I 효과 + 채광 속도 +30% 추가"}, {"k": "gold_diamond_appraiser", "t": "gold", "c": "mining", "n": "다이아몬드 감별사", "d": "다이아몬드 원석 채굴 시 35% 확률로 1개 추가 드롭"}, {"k": "gold_debris_detector", "t": "gold", "c": "mining", "n": "고대 잔해 탐지기", "d": "네더에서 고대 잔해 채굴 시 25% 확률로 2배 드롭"}, {"k": "gold_demolition", "t": "gold", "c": "mining", "n": "폭파 전문가", "d": "TNT 폭발 시 블록 손실률 0% (모든 블록 100% 아이템화 드롭)"}, {"k": "gold_mining_durability", "t": "gold", "c": "mining", "n": "영구 내구도(채광)", "d": "모든 곡괭이와 삽의 내구도 소모율 -50%"}, {"k": "gold_architect_glide", "t": "gold", "c": "mining", "n": "건축가의 비행(단기)", "d": "블록 설치 후 3초간 낙하 피해 완전 면역 및 이동 속도 +25%"}, {"k": "gold_amethyst_resonance", "t": "gold", "c": "mining", "n": "자수정 공명", "d": "자수정 조각 채굴 시 드롭량 2배 및 경험치 대폭 증가"}, {"k": "gold_obsidian_crusher", "t": "gold", "c": "mining", "n": "흑요석 분쇄기", "d": "흑요석 및 우는 흑요석 채굴 속도 3배 증가"}, {"k": "gold_furnace_blessing", "t": "gold", "c": "mining", "n": "용광로의 축복", "d": "화로/용광로 제련 속도 2배 (플레이어 반경 10칸 이내 작동 시)"}, {"k": "gold_underground_treasure", "t": "gold", "c": "mining", "n": "지하의 보물", "d": "돌/심층암 채굴 시 0.5% 확률로 철 주괴 또는 금 주괴 드롭"}, {"k": "gold_nether_lord", "t": "gold", "c": "mining", "n": "네더의 지배자", "d": "네더 월드에서 이동 속도 +30%, 채광 속도 +30%"}, {"k": "gold_emerald_miner", "t": "gold", "c": "mining", "n": "에메랄드 광부", "d": "에메랄드 원석 채굴 시 드롭량 2배"}, {"k": "gold_precision_mining", "t": "gold", "c": "mining", "n": "정밀 채굴", "d": "유리 및 발광석을 도구 종류와 상관없이 원형 그대로 회수"}, {"k": "gold_tree_feller", "t": "gold", "c": "life", "n": "벌목꾼의 도끼(트리에이팅)", "d": "원목 최하단 파괴 시 연결된 나무 기둥 전체 일괄 벌목"}, {"k": "gold_harvest_song", "t": "gold", "c": "life", "n": "풍년의 노래", "d": "농작물 수확 시 50% 확률로 수확량 2배"}, {"k": "gold_growth_boost", "t": "gold", "c": "life", "n": "초고속 성장 촉진", "d": "플레이어 반경 5칸 이내의 농작물 성장 속도 3배"}, {"k": "gold_net_fishing", "t": "gold", "c": "life", "n": "투망 낚시", "d": "낚시 성공 시 40% 확률로 물고기 2마리 동시 획득"}, {"k": "gold_treasure_angler", "t": "gold", "c": "life", "n": "보물 낚시꾼", "d": "낚시 보물(인챈트 북, 이름표 등) 등장 확률 2배"}, {"k": "gold_master_angler", "t": "gold", "c": "life", "n": "강태공의 손맛", "d": "낚시 입질 대기 시간 -45%"}, {"k": "gold_combo_master", "t": "gold", "c": "life", "n": "연속 손맛", "d": "낚시 콤보가 한 번에 2씩 쌓임"}, {"k": "gold_rare_eye", "t": "gold", "c": "life", "n": "어종 감별사", "d": "언커먼 이상 물고기가 낚일 확률 +40%"}, {"k": "gold_treasure_diver", "t": "gold", "c": "life", "n": "보물 잠수부", "d": "낚시 보물 상자 확률 2배"}, {"k": "gold_bounty_hunter", "t": "gold", "c": "life", "n": "현상금 사냥꾼", "d": "몬스터 처치 시 서버 화폐(동전) 소량 드롭 + 전리품 +50%"}, {"k": "gold_golden_trade", "t": "gold", "c": "life", "n": "황금의 상술", "d": "서버 상점 아이템 판매가 +15%"}, {"k": "gold_vip_discount", "t": "gold", "c": "life", "n": "VIP 할인권", "d": "서버 상점 아이템 구매가 -15%"}, {"k": "gold_xp_waterfall", "t": "gold", "c": "life", "n": "경험치 폭포", "d": "모든 경험치 획득량 +60%"}, {"k": "gold_enchant_master", "t": "gold", "c": "life", "n": "인챈트 마스터", "d": "마법부여대 사용 시 청금석 미소모 및 요구 레벨 -3"}, {"k": "gold_butcher", "t": "gold", "c": "life", "n": "도축업자", "d": "가축(소, 돼지, 양, 닭) 처치 시 익힌 고기 형태로 2배 드롭"}, {"k": "gold_golden_fleece", "t": "gold", "c": "life", "n": "황금 양털", "d": "양털 깎기 시 10% 확률로 금 조각 1~3개 추가 드롭"}, {"k": "gold_melon_crusher", "t": "gold", "c": "life", "n": "수박/호박 분쇄기", "d": "수박 및 호박을 도끼로 한 번에 즉시 파괴 및 드롭량 +50%"}, {"k": "gold_nether_wart_expert", "t": "gold", "c": "life", "n": "네더 사마귀 전문가", "d": "네더 사마귀 수확 시 자동 재파종 + 드롭량 2배"}, {"k": "gold_magnet_lord", "t": "gold", "c": "life", "n": "자석의 지배자", "d": "아이템 루팅 반경 +5칸 (벽 너머 아이템도 흡수)"}, {"k": "gold_no_hunger", "t": "gold", "c": "life", "n": "허기 무효화", "d": "배고픔이 절대 줄어들지 않음 (상시 포만감 유지)"}, {"k": "gold_pearl_mastery", "t": "gold", "c": "life", "n": "엔더 진주 숙련", "d": "엔더 진주 투척 시 낙하 피해 없음 + 30% 확률로 진주 미소모"}, {"k": "gold_bag_organizer", "t": "gold", "c": "life", "n": "가방 정리의 달인", "d": "조약돌, 흙, 심층암을 원할 때 1세트 단위로 압축 블록 변환 가능"}, {"k": "gold_lucky_dice", "t": "gold", "c": "life", "n": "행운의 주사위", "d": "나의 다음 증강 선택 1회만 실버 -10%, 프리즘 +10% (나에게만)"}, {"k": "prism_berserker", "t": "prism", "c": "combat", "n": "광전사의 폭주", "d": "체력 40% 이하일 때 공격력 2.5배, 이동 속도 2배, 공격 속도 2배"}, {"k": "prism_thunder_avatar", "t": "prism", "c": "combat", "n": "번개의 화신", "d": "근접/원거리 공격 시 25% 확률로 적에게 번개 낙뢰 (주변 적에게 검 공격력만큼 피해)"}, {"k": "prism_phoenix", "t": "prism", "c": "combat", "n": "불사조의 가호", "d": "사망에 이르는 피해를 입을 시 즉시 체력 100% 회복 및 5초간 무적 (30분 쿨타임)"}, {"k": "prism_execute", "t": "prism", "c": "combat", "n": "일격필살", "d": "공격 시 10% 확률로 일반 몬스터 즉시 처형 (보스에게는 최대 체력 5% 비례 피해)"}, {"k": "prism_flawless_armor", "t": "prism", "c": "combat", "n": "완전무결한 갑옷", "d": "방어력 +40%, 모든 상태이상(독, 위더, 구속, 나약함) 완전 면역"}, {"k": "prism_vampire_lord", "t": "prism", "c": "combat", "n": "흡혈 군주", "d": "입힌 피해량의 25%만큼 체력 즉시 흡수"}, {"k": "prism_meteor_arrow", "t": "prism", "c": "combat", "n": "메테오 애로우", "d": "화살 착탄 지점에 폭발(지형 파괴 없음) · 반경 4칸에 검 공격력만큼 피해"}, {"k": "prism_shadow_clone", "t": "prism", "c": "combat", "n": "그림자 분신", "d": "피격 시 30% 확률로 피해를 회피하고 공격자 등 뒤로 순간이동"}, {"k": "prism_battlefield_ruler", "t": "prism", "c": "combat", "n": "전장의 지배자", "d": "반경 8칸 이내 적 1마리당 공격력 +15% (최대 +150%)"}, {"k": "prism_speed_avatar", "t": "prism", "c": "combat", "n": "신속의 화신", "d": "기본 이동 속도 2배, 점프력 2배, 낙하 피해 완전 면역"}, {"k": "prism_absolute_shield", "t": "prism", "c": "combat", "n": "절대 방패", "d": "피격 시 20% 확률로 2초간 완전 무적 상태 돌입"}, {"k": "prism_toxic_burst", "t": "prism", "c": "combat", "n": "독성 폭발", "d": "몬스터 처치 시 대상이 폭발하며 주변 적들에게 강력한 맹독 전이"}, {"k": "prism_infinite_quiver", "t": "prism", "c": "combat", "n": "무한 화살통", "d": "인벤토리에 화살이 1개만 있어도 모든 종류의 특수 화살 무한 발사"}, {"k": "prism_executioner_axe", "t": "prism", "c": "combat", "n": "처형자의 도끼", "d": "도끼 공격의 치명타 피해량 2.5배 증가"}, {"k": "prism_dragon_breath", "t": "prism", "c": "combat", "n": "드래곤의 숨결", "d": "웅크리기(Shift) 후 점프 시 화염구 발사 · 검 공격력 750% 광역 화염 피해 (쿨타임 5초)"}, {"k": "prism_hammer", "t": "prism", "c": "mining", "n": "3x3 광역 채굴(해머 모드)", "d": "곡괭이로 블록 채굴 시 바라보는 방향 기준 3x3 범위 일괄 채굴"}, {"k": "prism_golden_miracle", "t": "prism", "c": "mining", "n": "기적의 곡괭이", "d": "모든 광물 채광 속도 2배 + 채굴 시 1% 확률로 다이아몬드 원석 잭팟 드롭"}, {"k": "prism_vein_miner", "t": "prism", "c": "mining", "n": "광맥 일괄 채굴(베인 마이너)", "d": "웅크린 상태로 광물 채굴 시 연결된 동일 광맥 한 번에 채굴 (최대 32블록)"}, {"k": "prism_alchemist_pickaxe", "t": "prism", "c": "mining", "n": "연금술사의 곡괭이", "d": "철/금 광석 채굴 시 15% 확률로 광물 블록(철 블록/금 블록) 통째로 드롭"}, {"k": "prism_netherite_blessing", "t": "prism", "c": "mining", "n": "네더라이트의 축복", "d": "고대 잔해 채굴 시 100% 2배 드롭 + 10% 확률로 네더라이트 주괴 직접 드롭"}, {"k": "prism_unbreaking", "t": "prism", "c": "mining", "n": "무한 내구도(전 도구)", "d": "착용 중인 방어구와 손에 든 모든 도구의 내구도가 절대 닳지 않음"}, {"k": "prism_haste_avatar", "t": "prism", "c": "mining", "n": "성급함의 화신", "d": "상시 성급함 II 효과 + 모든 블록 채굴 속도 2.5배"}, {"k": "prism_underground_king", "t": "prism", "c": "mining", "n": "지하의 제왕", "d": "돌/심층암 채굴 시 0.2% 확률로 에메랄드 또는 서버 화폐 수표 드롭"}, {"k": "prism_emerald_vein", "t": "prism", "c": "mining", "n": "에메랄드 광맥", "d": "모든 광물 채굴 시 5% 확률로 에메랄드 1~3개 추가 드롭"}, {"k": "prism_lava_walker", "t": "prism", "c": "mining", "n": "용암 보행자", "d": "용암 위를 물처럼 걸어 다닐 수 있으며 용암 피해 완전 면역"}, {"k": "prism_builder_god", "t": "prism", "c": "mining", "n": "건축의 신", "d": "블록 설치 사거리 +5칸, 바닥에서 최대 10칸 높이까지 제한 비행"}, {"k": "prism_dimension_pouch", "t": "prism", "c": "mining", "n": "차원 주머니", "d": "채굴한 모든 광물이 인벤토리를 거치지 않고 개인 가상 창고로 자동 전송"}, {"k": "prism_explosive_mining", "t": "prism", "c": "mining", "n": "폭발 채광", "d": "곡괭이 우클릭 시 전방 5x5x5 범위의 돌과 광물을 즉시 폭파하여 아이템화 (쿨타임 10초)"}, {"k": "prism_relic_digger", "t": "prism", "c": "mining", "n": "고대 유물 발굴가", "d": "모래/자갈 굴착 시 2% 확률로 인챈트 북 드롭 (레벨 무작위, 낮을수록 잘 나옴)"}, {"k": "prism_starlight_miner", "t": "prism", "c": "mining", "n": "별빛의 광부", "d": "밤 시간대에 모든 광물 드롭량 2배 적용"}, {"k": "prism_midas_hoe", "t": "prism", "c": "life", "n": "미다스의 괭이", "d": "농작물 수확 시 자동 재파종 + 수확량 2배 + 1% 확률로 황금 사과 드롭"}, {"k": "prism_earth_blessing", "t": "prism", "c": "life", "n": "대지의 축복", "d": "플레이어 주변 반경 4칸 이내의 모든 작물이 즉시 100% 완숙 성장"}, {"k": "prism_sea_god", "t": "prism", "c": "life", "n": "해신의 축복", "d": "보물 낚시 확률 3배 + 낚시 성공 시 5% 확률로 고액 서버 화폐 수표 잭팟"}, {"k": "prism_triple_catch", "t": "prism", "c": "life", "n": "대어 낚시(트리플 캐치)", "d": "낚시 성공 시 50% 확률로 2마리, 25% 확률로 3마리 한 번에 획득"}, {"k": "prism_legendary_angler", "t": "prism", "c": "life", "n": "전설의 강태공", "d": "낚시 입질 대기 시간 -70% (찌를 던지자마자 1~2초 내 입질)"}, {"k": "prism_clean_sea", "t": "prism", "c": "life", "n": "깨끗한 바다", "d": "낚시에서 꽝(쓰레기)이 걸리지 않음 + 콤보 최대치 50 → 100"}, {"k": "prism_legend_call", "t": "prism", "c": "life", "n": "전설의 부름", "d": "레어 이상 물고기 확률 2배 + 에픽 이상을 낚으면 보물 상자 1개 추가"}, {"k": "prism_high_risk", "t": "prism", "c": "life", "n": "하이리스크 하이리턴", "d": "받는 피해 1.5배 증가, 모든 전리품/광물/작물 드롭량 2.5배 폭증"}, {"k": "prism_golden_goblin", "t": "prism", "c": "life", "n": "황금 고블린", "d": "몬스터 처치 시 서버 화폐 드롭량 3배 + 3% 확률로 보물 주머니 드롭"}, {"k": "prism_tycoon_contract", "t": "prism", "c": "life", "n": "거상의 계약", "d": "서버 상점 판매가 +30%, 구매가 -25%"}, {"k": "prism_xp_supernova", "t": "prism", "c": "life", "n": "경험치 초신성", "d": "모든 경험치 획득량 3배 + 10레벨 달성할 때마다 소량의 서버 화폐 자동 지급"}, {"k": "prism_enchant_grandmaster", "t": "prism", "c": "life", "n": "마법부여의 대가", "d": "30레벨 인챈트 시 50% 확률로 인챈트 1개 더 부여 (레벨 무작위)"}, {"k": "prism_golden_goose", "t": "prism", "c": "life", "n": "황금 알을 낳는 거위", "d": "5분마다 인벤토리에 금괴 2개 또는 에메랄드 1개 자동 생성"}, {"k": "prism_blessed_rod", "t": "prism", "c": "life", "n": "축복받은 낚싯대", "d": "낚시로 낚은 인챈트 북 레벨 +1 (최고 레벨까지)"}, {"k": "prism_harmony", "t": "prism", "c": "life", "n": "만물의 조화", "d": "보유한 다른 증강 1개당 공격력·이동속도·채광속도 +5%"}, {"k": "prism_time_warp", "t": "prism", "c": "life", "n": "시간의 왜곡", "d": "주변 10칸 이내의 화로 제련, 작물 성장, 양조 속도 5배 가속"}, {"k": "prism_lucky_777", "t": "prism", "c": "life", "n": "행운의 777", "d": "모든 드롭 발생 시 0.7% 확률로 해당 아이템 7배 잭팟 드롭 (전체 채팅 폭죽 알림)"}, {"k": "prism_rich_aura", "t": "prism", "c": "life", "n": "부자의 아우라", "d": "소지한 서버 화폐가 많을수록 이동 속도와 채광 속도 증가 (최대 +40%)"}, {"k": "prism_perfect_harvest", "t": "prism", "c": "life", "n": "완벽한 수확", "d": "행운(Fortune) 인챈트 레벨 +2 추가 적용 (행운 III → 행운 V 효과)"}, {"k": "prism_mythic_hunter", "t": "prism", "c": "life", "n": "신화의 사냥꾼", "d": "몬스터 전리품 2배 + 희귀 전리품(위더 스켈레톤 해골, 삼지창 등) 드롭 확률 3배"}, {"k": "prism_duplication", "t": "prism", "c": "life", "n": "복제의 마법", "d": "아이템 제작(조합) 시 15% 확률로 결과물이 2배로 제작됨"}, {"k": "prism_vessel", "t": "prism", "c": "life", "n": "초월자의 그릇", "d": "증강 최대 보유 한도 10개 → 11개로 확장 + 즉시 보너스 증강 선택 1회"}, {"k": "silver_rock_hound", "t": "silver", "c": "mining", "n": "원석 사냥꾼", "d": "광석에서 미감정 원석이 나올 확률 1.5배"}, {"k": "silver_green_thumb", "t": "silver", "c": "life", "n": "초록 손가락", "d": "★★ 이상 품질 작물이 나올 확률 1.5배"}, {"k": "silver_sap_tapper", "t": "silver", "c": "life", "n": "수액 채취꾼", "d": "원목에서 수액·옹이가 나올 확률 2배"}, {"k": "silver_bounty_hunter", "t": "silver", "c": "combat", "n": "수배범 추적자", "d": "현상수배 몹을 잡으면 2마리로 계산"}, {"k": "gold_appraiser", "t": "gold", "c": "mining", "n": "감정사의 눈", "d": "원석 감정비 무료 + 보석 크기(캐럿) +20%"}, {"k": "gold_vein_sense", "t": "gold", "c": "mining", "n": "광맥 감각", "d": "광맥 폭주 확률 3배 + 지속 시간 30초 → 45초"}, {"k": "gold_trophy_collector", "t": "gold", "c": "combat", "n": "전리품 수집가", "d": "몬스터 전리품(썩은 심장 등)이 나올 확률 2배"}, {"k": "gold_master_farmer", "t": "gold", "c": "life", "n": "명장 농부", "d": "★★★ 작물 확률 2배 + 거대 작물 확률 3배"}, {"k": "prism_deep_core", "t": "prism", "c": "mining", "n": "지심의 부름", "d": "모든 원석이 깊은 원석으로 + 전설 보석 확률 2배"}, {"k": "prism_spirit_friend", "t": "prism", "c": "life", "n": "정령의 친구", "d": "숲의 정령 등장 확률 5배 + 정령 상자 코인 2배"}, {"k": "prism_merchant_king", "t": "prism", "c": "life", "n": "거래소의 큰손", "d": "거래소 판매 수수료 없음 + 납품 보상 2배"}, {"k": "prism_legend_bounty", "t": "prism", "c": "combat", "n": "전설의 현상금", "d": "현상수배 보상 3배 + 몬스터 도감 보상 2배"}];
@@ -936,6 +1027,24 @@ function render(){
 }
 ["ft","fc","fq"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 render();
+
+// 그림 크게 보기
+const lb=document.createElement("div");lb.id="lb";lb.innerHTML="<img alt=''>";document.body.appendChild(lb);
+document.addEventListener("click",e=>{const im=e.target.closest(".fig img,.wide img,.info img");if(im){lb.firstChild.src=im.src;lb.style.display="flex";}});
+lb.addEventListener("click",()=>lb.style.display="none");
+// 단락 접기
+document.querySelectorAll(".page h2").forEach(h=>h.addEventListener("click",e=>{
+  if(e.target.closest("a"))return;h.classList.toggle("shut");let n=h.nextElementSibling;
+  while(n&&n.tagName!=="H2"){n.classList.toggle("shut-body",h.classList.contains("shut"));n=n.nextElementSibling;}}));
+// 문서 안 검색: 제목과 문단에서 찾아 바로 가기
+const q=document.getElementById("q"),hits=document.getElementById("hits");
+const heads=[...document.querySelectorAll(".page h2,.page h3,.page h4")].filter(h=>h.id);
+q.addEventListener("input",()=>{const v=q.value.trim();if(!v){hits.style.display="none";return;}
+  const found=heads.filter(h=>{let t=h.textContent,n=h.nextElementSibling,c=0;while(n&&!/^H[234]$/.test(n.tagName)&&c<8){t+=n.textContent;n=n.nextElementSibling;c++;}return t.includes(v);}).slice(0,12);
+  hits.innerHTML=found.length?found.map(h=>`<a href="#${h.id}">${esc(h.textContent.replace(/^[\d.]+\s*/,""))}</a>`).join(""):"<a>찾는 내용이 없습니다</a>";hits.style.display="block";});
+hits.addEventListener("click",()=>{hits.style.display="none";});
+document.addEventListener("click",e=>{if(!e.target.closest(".top form"))hits.style.display="none";});
 </script>
+<div class="foot">써봄 위키 · 마인크래프트는 Mojang의 상표이며 이 서버는 Mojang과 관련이 없습니다.</div>
 </body>
 </html>
